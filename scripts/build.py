@@ -33,7 +33,7 @@ def author_markup(config):
         if any(type(n) is not int or not 1 <= n <= len(affiliations) for n in refs):
             raise ValueError('Author affiliation numbers must match the affiliation list')
         marks = ','.join(map(str, refs)) + escape(author.get('marker', ''))
-        authors.append(name + (f'<sup>{marks}</sup>' if marks else ''))
+        authors.append('<span class="author">' + name + (f'<sup>{marks}</sup>' if marks else '') + '</span>')
     if not authors:
         return '<!-- Author names and affiliations are awaiting confirmation. -->'
     result = '<p class="authors">' + ' &nbsp;·&nbsp; '.join(authors) + '</p>'

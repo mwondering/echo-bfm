@@ -1,6 +1,22 @@
 {
-  "authors": [],
-  "affiliations": [],
-  "author_notes": "",
+  "authors": [
+    {"name": "Xingyi Wang", "affiliations": [1, 2], "marker": "*"},
+    {"name": "Bin Li", "affiliations": [3], "marker": "*"},
+    {"name": "Jiyuan Shi", "affiliations": [2]},
+    {"name": "Chenyun Zhang", "affiliations": [2]},
+    {"name": "Weiji Xie", "affiliations": [2, 4]},
+    {"name": "Xiangyu Miao", "affiliations": [2, 4]},
+    {"name": "Junsong Wu", "affiliations": [2, 4]},
+    {"name": "Wei Song", "affiliations": [1]},
+    {"name": "Shiqiang Zhu", "affiliations": [1], "marker": "†"},
+    {"name": "Chenjia Bai", "affiliations": [2], "marker": "†"}
+  ],
+  "affiliations": [
+    "Zhejiang University",
+    "Institute of Artificial Intelligence (TeleAI), China Telecom",
+    "ShanghaiTech University",
+    "Shanghai Jiao Tong University"
+  ],
+  "author_notes": "* Equal contribution (co-first authors). † Corresponding authors.",
   "paper_url": ""
 }

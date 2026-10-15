@@ -8,10 +8,10 @@ overview video, and 19 demonstration videos.
 ## Current status
 
 - The local draft is `index.html`; its media URLs reference the original repository.
-- Author names, author order, affiliations, personal links, and the public paper URL
-  have not been supplied. No identity or publication metadata has been invented.
-- GitHub connectivity was verified on 2026-10-15. The target repository was empty
-  when inspected. Website deployment remains pending confirmed author information.
+- The ten authors and four affiliations are configured in the supplied order.
+  `*` marks co-first authors; `†` marks corresponding authors. Personal links and
+  the public paper URL have not been supplied.
+- The GitHub Pages workflow builds and publishes the named website from `main`.
 - HTML structure, section links, gallery counts, JavaScript syntax, and workflow
   structure were checked locally. Browser startup was blocked by the environment;
   media downloads and visual rendering remain unverified.
@@ -58,8 +58,8 @@ After the confirmed author data and files are committed to the target repository
 Actions**. The included workflow builds `dist/` and deploys it on each push to `main`
 or manual workflow run.
 
-Expected URL after a successful deployment: `https://mwondering.github.io/echo-bfm/`.
-This URL has not yet been deployed or verified.
+Website URL: `https://mwondering.github.io/echo-bfm/`.
+Check the repository's Actions tab for the latest deployment status.
 
 Before uploading these files, clone and inspect the existing target repository;
 preserve its history and unrelated files. Do not force-push or replace its history.
