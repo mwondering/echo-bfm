@@ -12,9 +12,9 @@ overview video, and 19 demonstration videos.
   `*` marks co-first authors; `†` marks corresponding authors. Personal links and
   the public paper URL have not been supplied.
 - The GitHub Pages workflow builds and publishes the named website from `main`.
-- HTML structure, section links, gallery counts, JavaScript syntax, and workflow
-  structure were checked locally. Browser startup was blocked by the environment;
-  media downloads and visual rendering remain unverified.
+- HTML structure, section links, gallery counts, author metadata, and desktop
+  author rendering have been checked. All 43 media paths were verified against
+  the pinned upstream repository tree.
 
 ## Confirm author information
 
@@ -45,11 +45,11 @@ python scripts/build.py --release
 ```
 
 A release build copies local `media/`, `posters/`, and `figures/` files when available,
-or downloads all 43 referenced assets from the original repository's `main` branch.
+or downloads all 43 referenced assets from the verified upstream commit
+`1bcee96a8b4602a7d4fe29447a724631ebda1b7a`.
 It writes a self-contained website to `dist/` and enables indexing. A failed
 download stops the build. Release builds require network access unless all assets
-are present locally. Upstream assets can change; vendor them into this repository
-to retain a fixed copy.
+are present locally. The upstream commit is pinned so later filename changes do not break deployments.
 
 ## Publish to GitHub Pages
 

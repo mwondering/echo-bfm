@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'https://raw.githubusercontent.com/echo-bfm/echoweb/main/'
+SOURCE = 'https://raw.githubusercontent.com/echo-bfm/echoweb/1bcee96a8b4602a7d4fe29447a724631ebda1b7a/'
 
 
 def safe_url(value):
