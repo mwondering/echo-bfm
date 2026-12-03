@@ -91,7 +91,7 @@ button { font-family: inherit; }
 .section-intro { margin: 0 auto 24px; color: #666; text-align: center; font-size: 1.25rem; line-height: 1.25; }
 .section-title + .section-intro { margin-top: -12px; }
 
-.overview, .pipeline, .figures-pair, .is-filterable .video-grid { width: 85%; margin: 0 auto; }
+.overview, .figures-pair, .is-filterable .video-grid { width: 85%; margin: 0 auto; }
 .overview video, .video-card video {
   display: block;
   width: 100%;
@@ -106,19 +106,33 @@ button { font-family: inherit; }
 .figure-panel figcaption { margin: 10px 0 0; color: #666; font-size: 1rem; }
 .figures-pair { display: grid; gap: 36px; }
 
-.method-steps {
-  --step-accent: #8e1b27;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 27px;
-  margin: 35px auto 0;
-  font-family: Arial, Helvetica, sans-serif;
-  text-align: left;
+.method-content { max-width: 860px; margin-inline: auto; }
+.method-intro { max-width: 65ch; font-size: clamp(1rem, 2vw, 1.1875rem); line-height: 1.45; text-wrap: balance; }
+.pipeline { overflow: hidden; border: 1px solid #e0e5ec; border-radius: 12px; background: #fff; }
+.pipeline img { width: calc(100% - 28px); margin: 14px auto; }
+.pipeline figcaption {
+  margin: 0;
+  padding: 11px 15px;
+  border-top: 1px solid #e0e5ec;
+  background: #f7f9fb;
+  color: #505b68;
+  font-size: .9375rem;
+  line-height: 1.45;
 }
-.method-step { padding-left: 18px; border-left: 3px solid var(--step-accent); }
-.method-step small { display: block; margin-bottom: 7px; color: var(--step-accent); font-size: 12px; font-weight: 800; letter-spacing: .09em; }
-.method-step h3 { margin: 0 0 7px; color: #1f2329; font-size: 18px; line-height: 1.35; }
-.method-step p { margin: 0; color: #535b63; font-size: 14px; line-height: 1.62; }
+
+.method-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; }
+.method-step {
+  padding: 15px 16px 17px;
+  border: 1px solid var(--stage-border);
+  border-radius: 10px;
+  background: var(--stage-surface);
+}
+.method-step--prior { --stage-surface: #f2f7fc; --stage-border: #dbe6f3; --stage-ink: #315a85; }
+.method-step--context { --stage-surface: #fcf8f2; --stage-border: #eee2d3; --stage-ink: #78532f; }
+.method-step--residual { --stage-surface: #f1f8f5; --stage-border: #d9e9e2; --stage-ink: #32634f; }
+.method-step small { display: block; margin-bottom: 7px; color: var(--stage-ink); font-size: .8125rem; font-weight: 700; letter-spacing: .045em; }
+.method-step h3 { margin: 0 0 7px; color: var(--heading); font-size: 1.25rem; line-height: 1.2; }
+.method-step p { margin: 0; color: #414c57; font-size: 1rem; line-height: 1.45; }
 
 .result-block h3 { margin: 0 0 8px; color: var(--heading); text-align: center; font-size: 1.5rem; font-weight: 600; }
 .result-lede { max-width: 780px; margin: 0 auto 20px; color: #666; text-align: center; }
@@ -184,9 +198,9 @@ tbody tr:last-child td { border-bottom: 0; }
   .affiliations, .author-notes { font-size: .875rem; }
   .section-title { font-size: 2rem; }
   .section-intro { font-size: 1.125rem; }
-  .overview, .pipeline, .figures-pair, .is-filterable .video-grid { width: 100%; }
+  .overview, .figures-pair, .is-filterable .video-grid { width: 100%; }
   .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .method-steps { grid-template-columns: 1fr; gap: 20px; }
+  .method-steps { grid-template-columns: 1fr; gap: 10px; }
 }
 
 @media (max-width: 600px) {
@@ -274,8 +288,9 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="container">
 <h2 class="section-title" id="method-heading">Method Pipeline</h2>
 
-<p class="section-intro">A broad motion-tracking prior supplies the skill; interaction context adjusts how that skill is executed.</p>
+<p class="section-intro method-intro">A broad motion-tracking prior supplies the skill; interaction context adjusts how that skill is executed.</p>
 
+<div class="method-content">
 <figure class="figure-panel pipeline">
 
 <img src="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/figures/figure-2-method.png" alt="Figure 2 method pipeline: MIAS behavior-prior pretraining, context representation learning, and residual adaptation." width="1656" height="749">
@@ -285,7 +300,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <div class="method-steps">
 
-<article class="method-step">
+<article class="method-step method-step--prior">
 
 <small>01 · MIAS</small>
 
@@ -294,7 +309,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <p>Mixed and Annealed Sampling balances targeted retries of difficult motions with broad coverage of the motion corpus while pretraining ECHO-PRE.</p>
 
 </article>
-<article class="method-step">
+<article class="method-step method-step--context">
 
 <small>02 · CONTEXT LEARNING</small>
 
@@ -304,7 +319,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 </article>
 
-<article class="method-step">
+<article class="method-step method-step--residual">
 
 <small>03 · RESIDUAL ADAPTATION</small>
 
@@ -315,6 +330,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 </div>
 
+</div>
 </div>
 
 </section>
