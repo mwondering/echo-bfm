@@ -50,7 +50,7 @@ button { font-family: inherit; }
   isolation: isolate;
   display: grid;
   place-items: center;
-  aspect-ratio: 5 / 3;
+  aspect-ratio: 20 / 9;
   padding: 24px 0 42px;
   overflow: hidden;
   background: #222;
@@ -59,7 +59,13 @@ button { font-family: inherit; }
 }
 
 .hero-backdrop, .hero-banner::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-backdrop { z-index: -2; display: block; object-fit: cover; pointer-events: none; }
+.hero-backdrop { z-index: -2; display: block; object-fit: contain; pointer-events: none; }
+.hero-backdrop-mobile { display: none; }
+@media (orientation: portrait) {
+  .hero-banner { aspect-ratio: 32 / 45; }
+  .hero-backdrop-wide { display: none; }
+  .hero-backdrop-mobile { display: block; }
+}
 .hero-banner::after { content: ""; z-index: -1; background: rgba(0, 0, 0, .25); }
 
 .hero-copy { width: min(1344px, calc(100% - 48px)); text-shadow: 2px 2px 4px #000c; }
@@ -76,9 +82,23 @@ button { font-family: inherit; }
 .hero-banner :focus-visible { outline-color: #fff; }
 
 .overview-content { max-width: 860px; }
-.project-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 clamp(14px, 3vw, 32px); padding: 3px 0; margin-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid #e1e5e8; }
-.project-links a { padding-block: 11px; color: #4b6175; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
-.project-links a:hover, .project-links a:focus-visible { color: #293e51; text-decoration-color: currentColor; }
+.project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 24px; margin-bottom: clamp(24px, 4vw, 36px); }
+.project-links a, .project-links button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.project-links a:hover { filter: brightness(.92); }
+.project-links button:disabled { opacity: 1; }
 
 .section { padding: clamp(28px, 3.5vw, 44px) 0; }
 #overview { padding-top: 0; }
@@ -95,8 +115,7 @@ button { font-family: inherit; }
 .section-title + .section-intro { margin-top: -12px; }
 
 .overview { margin: 0; }
-.overview figcaption { margin-top: 12px; color: #505b68; text-align: center; font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
-.figures-pair, .is-filterable .video-grid { width: min(100%, 860px); margin: 0 auto; }
+.figures-pair, .context-videos, .is-filterable .video-grid { width: min(100%, 860px); margin: 0 auto; }
 .overview video, .video-card video {
   display: block;
   width: 100%;
@@ -132,7 +151,6 @@ button { font-family: inherit; }
 .results-table { overflow: hidden; border: 1px solid #dce3e9; border-radius: 12px; }
 #results .section-intro { max-width: none; font-size: 1.0625rem; }
 .results-table h3 { margin: 0; padding: 14px 16px; color: var(--heading); text-align: center; font-size: 1.25rem; line-height: 1.25; }
-.finding { margin: 14px 0 0; color: #414c57; line-height: 1.45; }
 
 .table-scroll { width: 100%; overflow-x: auto; border-top: 1px solid #dce3e9; }
 .table-scroll:focus-visible { outline-offset: -3px; }
@@ -141,7 +159,7 @@ th, td { padding: 9px 12px; border-bottom: 1px solid #e8e8e8; text-align: right;
 th:first-child, td:first-child { text-align: left; }
 thead th { color: var(--heading); background: #f5f5f5; }
 tbody tr.group th { background: #fafafa; color: var(--heading); font-size: .95rem; }
-tbody tr.ours td:first-child { font-weight: 700; }
+tbody tr.ours td { font-weight: 700; }
 tbody tr:last-child td { border-bottom: 0; }
 .metric-best {
   display: inline-block;
@@ -166,7 +184,12 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 .mini-nav a { padding: .55rem 1.4rem; font-size: 1rem; font-weight: 500; text-decoration: none; }
 .mini-nav a:hover, .clip-list button:hover { border-color: var(--selection); color: #1474b2; }
-.mini-nav a[aria-current="true"] { border-color: var(--selection); background: var(--selection); color: #fff; box-shadow: 0 2px 12px #209cee4d; }
+.project-links a, .project-links button, .mini-nav a[aria-current="true"] {
+  border-color: var(--selection);
+  background: var(--selection);
+  color: #fff;
+  box-shadow: 0 2px 12px #209cee4d;
+}
 
 .gallery-group + .gallery-group { margin-top: 28px; }
 .gallery-header { margin-bottom: 14px; text-align: center; }
@@ -175,6 +198,9 @@ tbody tr:last-child td { border-bottom: 0; }
 .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .video-card { margin: 0; text-align: center; }
 .video-card figcaption { margin-top: 8px; }
+.context-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px; }
+.context-videos figcaption { margin: 0 0 8px; color: var(--heading); text-align: left; font-weight: 600; }
+.context-videos video { border: 1px solid #dce3e9; background: #fff; }
 
 .is-filterable .gallery-group { margin-top: 0; }
 .is-filterable .gallery-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -183,10 +209,38 @@ tbody tr:last-child td { border-bottom: 0; }
 .clip-list button { padding: .4rem .8rem; font-size: .875rem; }
 .clip-list button[aria-pressed="true"] { border-color: #b4dbfa; background: #ebf6ff; color: #184d78; }
 
+.demo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: min(100%, 860px); margin: 0 auto; }
+.demo-card { display: flex; flex-direction: column; padding: 16px; border: 1px solid #dce3e9; border-radius: 14px; background: #f7f9fb; }
+.demo-card h3, .demo-viewer h3 { margin: 0; color: var(--heading); font-size: 1.375rem; line-height: 1.2; }
+.demo-card p { margin: 7px 0 14px; color: #505b68; line-height: 1.4; }
+.demo-card .video-card { margin-top: auto; }
+.demo-card video { aspect-ratio: 40 / 21; border: 1px solid #dce3e9; background: #fff; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.demo-action {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #b4dbfa;
+  border-radius: 999px;
+  background: #fff;
+  color: #184d78;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.demo-action:hover { background: #ebf6ff; }
+.demo-launch { border-color: var(--selection); background: var(--selection); color: #fff; cursor: pointer; }
+.demo-launch:hover { border-color: #187cbf; background: #187cbf; }
+.demo-viewer { width: min(1240px, calc(100% - 32px)); margin: 24px auto 0; border: 1px solid #dce3e9; border-radius: 14px; overflow: hidden; }
+.demo-viewer-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #f7f9fb; }
+.demo-viewer-header button { cursor: pointer; }
+.demo-frame iframe { display: block; width: 100%; height: clamp(400px, 75vh, 800px); border: 0; background: #fff; }
+
 .site-footer { margin-top: 16px; padding: 32px 24px; background: #fafafa; text-align: center; }
 
 @media (max-width: 768px) {
-  .hero-banner { aspect-ratio: auto; min-height: 100svh; padding: 44px 0 64px; }
+  .hero-banner { padding: 24px 0; }
   .hero-copy { width: calc(100% - 32px); }
   .hero-title { margin-bottom: .9rem; font-size: 3rem; line-height: 1.05; }
   .hero-subtitle { font-size: 1.5rem; }
@@ -200,7 +254,7 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 600px) {
   .container { width: calc(100% - 32px); }
   .mini-nav a { padding: .4rem 1rem; font-size: .875rem; }
-  .video-grid { grid-template-columns: 1fr; }
+  .video-grid, .context-videos, .demo-cards { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -221,7 +275,8 @@ tbody tr:last-child td { border-bottom: 0; }
 <header class="hero" id="top">
 
 <div class="hero-banner">
-<video class="hero-backdrop" id="hero-backdrop" data-src="hero/echo-hero.mp4" poster="hero/echo-hero.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<video class="hero-backdrop hero-backdrop-wide" data-src="hero/echo-hero.mp4" poster="hero/echo-hero.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<video class="hero-backdrop hero-backdrop-mobile" data-src="hero/echo-hero-mobile.mp4" poster="hero/echo-hero-mobile.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
 <div class="hero-copy">
 <h1 class="hero-title">ECHO</h1>
 <p class="hero-subtitle">In-Context Behavior Foundation Model<br class="hero-title-break"> for Humanoid Whole-Body Control</p>
@@ -234,17 +289,13 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <section class="section" id="overview" aria-labelledby="overview-heading">
 <div class="container overview-content">
-<nav class="project-links" aria-label="Page navigation">
-<a href="#overview">Overview</a>
-<a href="#demos">Demonstrations</a>
-<a href="#method">Method</a>
-<a href="#results">Results</a>
+<nav class="project-links" aria-label="Project resources">
 {{PAPER}}
+<button type="button" disabled>Code</button>
 </nav>
 <h2 class="section-title" id="overview-heading">ECHO Overview</h2>
 <figure class="overview">
 <video src="media/ECHO_Overview_Web_720p.mp4" poster="posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="none" aria-label="ECHO Overview explanatory video"></video>
-<figcaption>ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller. Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</figcaption>
 </figure>
 </div>
 </section>
@@ -371,7 +422,6 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <p class="table-note" id="tracking-note">SR is success rate. Arrows show the preferred direction. Values are mean ± sample standard deviation over three runs with independent action-noise seeds (σ = 0.01). AMASS-2000-Random tests everyday motions excluded from training; BONES-SEED-100-HighDynamic tests challenging motions within the training distribution.</p>
 </div>
-<p class="finding"><strong>Takeaway.</strong> On the high-dynamic benchmark, ECHO-N reaches 0.7633 SR versus 0.4500 for the same prior trained without MIAS.</p>
 
 </div>
 
@@ -386,19 +436,41 @@ tbody tr:last-child td { border-bottom: 0; }
 <h2 class="section-title" id="context-representation-heading">Context Representation</h2>
 <p class="section-intro">Interaction history reveals the physical environment and informs adaptation.</p>
 
+<div class="context-videos">
+<figure class="video-card">
+<figcaption>T-pose · Adding a left-hand load</figcaption>
+<video src="media/context-representation/t-pose-payload.mp4" poster="media/context-representation/t-pose-payload.jpg" controls playsinline preload="none" aria-label="T-pose t-SNE demonstration with a left-hand load"></video>
+</figure>
+
+<figure class="video-card">
+<figcaption>Dance sequence · Both hands unloaded</figcaption>
+<video src="media/context-representation/dance-unloaded.mp4" poster="media/context-representation/dance-unloaded.jpg" controls playsinline preload="none" aria-label="Dance sequence t-SNE demonstration with both hands unloaded"></video>
+</figure>
+
+<figure class="video-card">
+<figcaption>Dance sequence · Adding a left-hand load</figcaption>
+<video src="media/context-representation/dance-left-hand-payload.mp4" poster="media/context-representation/dance-left-hand-payload.jpg" controls playsinline preload="none" aria-label="Dance sequence t-SNE demonstration with a left-hand load"></video>
+</figure>
+
+<figure class="video-card">
+<figcaption>Dance sequence · Adding a right-hand load</figcaption>
+<video src="media/context-representation/dance-two-hand-payload.mp4" poster="media/context-representation/dance-two-hand-payload.jpg" controls playsinline preload="none" aria-label="Dance sequence t-SNE demonstration with both hands loaded"></video>
+</figure>
+</div>
+
 <div class="figures-pair">
 
 <figure class="figure-panel">
 
-<img src="figures/figure-3-context-representation.png" alt="Figure 3 t-SNE plots: ECHO forms clearer environment-wise clusters than Any2Track." width="731" height="339" loading="lazy">
-<figcaption><strong>Figure 3 · Context representation comparison.</strong> t-SNE projections colored by environment. ECHO shows clearer environment-wise grouping across motions than Any2Track.</figcaption>
+<img src="figures/figure-3-context-representation.png" alt="t-SNE plots: ECHO forms clearer environment-wise clusters than Any2Track." width="731" height="339" loading="lazy">
+<figcaption><strong>Context representation comparison.</strong> t-SNE projections colored by environment. ECHO shows clearer environment-wise grouping across motions than Any2Track.</figcaption>
 
 </figure>
 
 <figure class="figure-panel">
 
-<img src="figures/figure-4-context-length.png" alt="Figure 4 plots: environment accuracy, cross-motion retrieval mAP, and payload mass R squared rise with context length." width="907" height="333" loading="lazy">
-<figcaption><strong>Figure 4 · Context-length scaling.</strong> Longer histories improve environment identification, cross-motion retrieval, and payload-mass readout on LAFAN-40. Lines show means; shading shows sample standard deviation over three evaluations.</figcaption>
+<img src="figures/figure-4-context-length.png" alt="Plots showing that environment accuracy, cross-motion retrieval mAP, and payload mass R squared rise with context length." width="907" height="333" loading="lazy">
+<figcaption><strong>Context-length scaling.</strong> Longer histories improve environment identification, cross-motion retrieval, and payload-mass readout on LAFAN-40. Lines show means; shading shows sample standard deviation over three evaluations.</figcaption>
 
 </figure>
 
@@ -406,6 +478,46 @@ tbody tr:last-child td { border-bottom: 0; }
 
 </div>
 
+</section>
+
+<section class="section" id="interactive-demos" aria-labelledby="interactive-demos-heading">
+<div class="container">
+<h2 class="section-title" id="interactive-demos-heading">Interactive Demos</h2>
+
+<div class="demo-cards">
+<article class="demo-card">
+<h3>ECHO Policy Lab</h3>
+<p>Compare ECHO-PRE and ECHO-N as they track the same motion under different friction conditions.</p>
+<figure class="video-card">
+<video src="media/interactive-demos/policy-lab.mp4" poster="media/interactive-demos/policy-lab.jpg" controls playsinline preload="none" aria-label="ECHO Policy Lab walkthrough"></video>
+</figure>
+<div class="demo-actions">
+<button class="demo-action demo-launch" type="button" aria-label="Run ECHO Policy Lab here" aria-controls="demo-viewer" aria-expanded="false" hidden>Run here</button>
+<a class="demo-action" href="https://echo-bfm.github.io/echo-policy-lab/" target="_blank" rel="noopener" aria-label="Open ECHO Policy Lab in a new tab">Open in new tab <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="demo-card">
+<h3>ECHO-H Live Demo</h3>
+<p>Change the load in either hand as the humanoid moves and follow the response in the live t-SNE plot.</p>
+<figure class="video-card">
+<video src="media/interactive-demos/echo-h-live-demo.mp4" poster="media/interactive-demos/echo-h-live-demo.jpg" controls playsinline preload="none" aria-label="ECHO-H Live Demo walkthrough"></video>
+</figure>
+<div class="demo-actions">
+<button class="demo-action demo-launch" type="button" aria-label="Run ECHO-H Live Demo here" aria-controls="demo-viewer" aria-expanded="false" hidden>Run here</button>
+<a class="demo-action" href="https://echo-bfm.github.io/echo-h-live-demo/" target="_blank" rel="noopener" aria-label="Open ECHO-H Live Demo in a new tab">Open in new tab <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+</div>
+</div>
+
+<section class="demo-viewer" id="demo-viewer" aria-labelledby="demo-viewer-heading" hidden>
+<header class="demo-viewer-header">
+<h3 id="demo-viewer-heading" tabindex="-1">Interactive Demo</h3>
+<button class="demo-action" type="button" id="demo-close">Close demo</button>
+</header>
+<div class="demo-frame"></div>
+</section>
 </section>
 
 </main>
@@ -492,18 +604,61 @@ window.addEventListener('hashchange', () => {
 showCategory(categoryFromHash() ?? categories[0]);
 gallery.classList.add('is-filterable');
 
-const backdrop = document.getElementById('hero-backdrop');
+const demoViewer = document.getElementById('demo-viewer');
+const demoFrame = demoViewer.querySelector('.demo-frame');
+const demoHeading = document.getElementById('demo-viewer-heading');
+let activeLaunch = null;
+
+document.querySelectorAll('.demo-card').forEach(card => {
+  const launch = card.querySelector('.demo-launch');
+  const externalLink = card.querySelector('a');
+  const title = card.querySelector('h3').textContent;
+
+  launch.hidden = false;
+  launch.addEventListener('click', () => {
+    if (activeLaunch !== launch) {
+      activeLaunch?.setAttribute('aria-expanded', 'false');
+      activeLaunch = launch;
+      activeLaunch.setAttribute('aria-expanded', 'true');
+      controlledVideos.forEach(video => video.pause());
+
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.src = externalLink.href;
+      frame.allowFullscreen = true;
+      demoFrame.replaceChildren(frame);
+      demoHeading.textContent = title;
+      demoViewer.hidden = false;
+    }
+    demoHeading.focus();
+  });
+});
+
+document.getElementById('demo-close').addEventListener('click', () => {
+  demoFrame.replaceChildren();
+  demoViewer.hidden = true;
+  activeLaunch.setAttribute('aria-expanded', 'false');
+  activeLaunch.focus();
+  activeLaunch = null;
+});
+
+const backdrops = document.querySelectorAll('.hero-backdrop');
+const portrait = window.matchMedia('(orientation: portrait)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function updateBackdrop() {
-  if (reduceMotion.matches) {
-    backdrop.pause();
-    return;
+  for (const backdrop of backdrops) {
+    const active = backdrop.classList.contains('hero-backdrop-mobile') === portrait.matches;
+    if (reduceMotion.matches || !active) {
+      backdrop.pause();
+    } else {
+      if (!backdrop.hasAttribute('src')) backdrop.src = backdrop.dataset.src;
+      backdrop.play().catch(() => {});
+    }
   }
-  if (!backdrop.hasAttribute('src')) backdrop.src = backdrop.dataset.src;
-  backdrop.play().catch(() => {});
 }
 
+portrait.addEventListener('change', updateBackdrop);
 reduceMotion.addEventListener('change', updateBackdrop);
 updateBackdrop();
 
