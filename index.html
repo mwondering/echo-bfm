@@ -134,11 +134,16 @@ button { font-family: inherit; }
 .method-step h3 { margin: 0 0 7px; color: var(--heading); font-size: 1.25rem; line-height: 1.2; }
 .method-step p { margin: 0; color: #414c57; font-size: 1rem; line-height: 1.45; }
 
-.result-block h3 { margin: 0 0 8px; color: var(--heading); text-align: center; font-size: 1.5rem; font-weight: 600; }
-.result-lede { max-width: 780px; margin: 0 auto 20px; color: #666; text-align: center; }
-.finding { margin: 18px 0 0; text-align: center; }
+.results-header { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 32px; margin-bottom: 20px; }
+.results-header .section-title { margin: 0; text-align: left; }
+.result-lede { margin: 0; color: #505b68; font-size: 1.0625rem; line-height: 1.45; }
+.results-table { overflow: hidden; border: 1px solid #dce3e9; border-radius: 12px; }
+.results-table h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; padding: 14px 16px; color: var(--heading); font-size: 1.25rem; line-height: 1.25; }
+.table-number { color: #4b6882; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.finding { margin: 14px 0 0; color: #414c57; line-height: 1.45; }
 
-.table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; }
+.table-scroll { width: 100%; overflow-x: auto; border-top: 1px solid #dce3e9; }
+.table-scroll:focus-visible { outline-offset: -3px; }
 table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
 th, td { padding: 9px 12px; border-bottom: 1px solid #e8e8e8; text-align: right; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
@@ -155,7 +160,7 @@ tbody tr:last-child td { border-bottom: 0; }
   color: #184d78;
   font-weight: 700;
 }
-.table-note { margin: 8px 0 0; color: #666; font-size: .875rem; }
+.table-note { margin: 0; padding: 11px 16px; border-top: 1px solid #dce3e9; background: #f7f9fb; color: #505b68; font-size: .875rem; line-height: 1.45; }
 
 .mini-nav, .clip-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .mini-nav { margin: 0 auto 1.25rem; }
@@ -201,13 +206,13 @@ tbody tr:last-child td { border-bottom: 0; }
   .overview, .figures-pair, .is-filterable .video-grid { width: 100%; }
   .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-steps { grid-template-columns: 1fr; gap: 10px; }
+  .results-header { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
 }
 
 @media (max-width: 600px) {
   .container { width: calc(100% - 32px); }
   .mini-nav a { padding: .4rem 1rem; font-size: .875rem; }
   .video-grid { grid-template-columns: 1fr; }
-  .table-scroll { margin-inline: -16px; width: calc(100% + 32px); border-radius: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -339,18 +344,18 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <div class="container">
 
+<header class="results-header">
 <h2 class="section-title" id="results-heading">Experimental Results</h2>
-
-<p class="section-intro">Motion-tracking results from the manuscript. SR is success rate; arrows show the preferred direction.</p>
+<p class="result-lede">MIAS improves the pretrained policy on both everyday and high-dynamic motions; CRA further improves tracking precision under nominal dynamics.</p>
+</header>
 
 <div class="result-block" id="tracking">
 
-<h3>Motion Tracking Fidelity</h3>
-<p class="result-lede">MIAS improves the pretrained policy on both everyday and high-dynamic motions; CRA further improves tracking precision under nominal dynamics.</p>
+<div class="results-table">
+<h3 id="tracking-title"><span class="table-number">Table 2</span> Motion Tracking Fidelity</h3>
+<div class="table-scroll" role="region" aria-labelledby="tracking-title" tabindex="0">
 
-<div class="table-scroll" role="region" aria-label="Table 2 motion tracking fidelity" tabindex="0">
-
-<table>
+<table aria-labelledby="tracking-title" aria-describedby="tracking-note">
 <thead><tr><th scope="col">Method</th><th scope="col">SR ↑</th><th scope="col">E<sub>g-MPJPE</sub> ↓</th><th scope="col">E<sub>MPJPE</sub> ↓</th><th scope="col">E<sub>acc</sub> ↓</th><th scope="col">E<sub>vel</sub> ↓</th></tr></thead>
 
 <tbody>
@@ -381,7 +386,8 @@ tbody tr:last-child td { border-bottom: 0; }
 
 </div>
 
-<p class="table-note">Table 2 · Mean ± sample standard deviation over three runs with independent action-noise seeds (σ = 0.01). AMASS-2000-Random tests everyday motions excluded from training; BONES-SEED-100-HighDynamic tests challenging motions within the training distribution.</p>
+<p class="table-note" id="tracking-note">SR is success rate. Arrows show the preferred direction. Values are mean ± sample standard deviation over three runs with independent action-noise seeds (σ = 0.01). AMASS-2000-Random tests everyday motions excluded from training; BONES-SEED-100-HighDynamic tests challenging motions within the training distribution.</p>
+</div>
 <p class="finding"><strong>Takeaway.</strong> On the high-dynamic benchmark, ECHO-N reaches 0.7633 SR versus 0.4500 for the same prior trained without MIAS.</p>
 
 </div>
