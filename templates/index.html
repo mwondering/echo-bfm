@@ -106,12 +106,21 @@ button { font-family: inherit; }
 .figure-panel figcaption { margin: 10px 0 0; color: #666; font-size: 1rem; }
 .figures-pair { display: grid; gap: 36px; }
 
-.method-steps { display: grid; gap: 20px; max-width: 720px; margin: 30px auto 0; text-align: center; }
-.method-step small { display: block; margin-bottom: 4px; color: #666; font-size: .875rem; }
-.method-step h3, .result-block h3 { margin: 0 0 8px; color: var(--heading); font-size: 1.5rem; font-weight: 600; }
-.method-step p { margin: 0; }
+.method-steps {
+  --step-accent: #8e1b27;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 27px;
+  margin: 35px auto 0;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+.method-step { padding-left: 18px; border-left: 3px solid var(--step-accent); }
+.method-step small { display: block; margin-bottom: 7px; color: var(--step-accent); font-size: 12px; font-weight: 800; letter-spacing: .09em; }
+.method-step h3 { margin: 0 0 7px; color: #1f2329; font-size: 18px; line-height: 1.35; }
+.method-step p { margin: 0; color: #535b63; font-size: 14px; line-height: 1.62; }
 
-.result-block h3 { text-align: center; }
+.result-block h3 { margin: 0 0 8px; color: var(--heading); text-align: center; font-size: 1.5rem; font-weight: 600; }
 .result-lede { max-width: 780px; margin: 0 auto 20px; color: #666; text-align: center; }
 .finding { margin: 18px 0 0; text-align: center; }
 
@@ -177,6 +186,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .section-intro { font-size: 1.125rem; }
   .overview, .pipeline, .figures-pair, .is-filterable .video-grid { width: 100%; }
   .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-steps { grid-template-columns: 1fr; gap: 20px; }
 }
 
 @media (max-width: 600px) {
@@ -277,7 +287,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <article class="method-step">
 
-<small>MIAS</small>
+<small>01 · MIAS</small>
 
 <h3>Build the behavior prior</h3>
 
@@ -286,7 +296,7 @@ tbody tr:last-child td { border-bottom: 0; }
 </article>
 <article class="method-step">
 
-<small>CONTEXT LEARNING</small>
+<small>02 · CONTEXT LEARNING</small>
 
 <h3>Represent physical context</h3>
 
@@ -296,7 +306,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <article class="method-step">
 
-<small>RESIDUAL ADAPTATION</small>
+<small>03 · RESIDUAL ADAPTATION</small>
 
 <h3>Correct the prior's action</h3>
 
