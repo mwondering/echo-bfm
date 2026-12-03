@@ -62,11 +62,14 @@ class PageCheck(HTMLParser):
             self.links.append(attrs['href'][1:])
         if tag == 'img' and not attrs.get('alt'):
             raise ValueError('Image is missing alternative text')
-        if tag == 'video':
+        if tag == 'video' and attrs.get('aria-hidden') == 'true':
+            if 'controls' in attrs or not {'muted', 'loop', 'playsinline'} <= attrs.keys():
+                raise ValueError('Decorative video must be muted, inline, and loop without native controls')
+        elif tag == 'video':
             self.videos += 1
             if not attrs.get('aria-label') or 'controls' not in attrs:
                 raise ValueError('Video is missing an accessible label or controls')
-        for key in ('src', 'poster'):
+        for key in ('src', 'poster', 'data-src'):
             if key in attrs:
                 self.media.append(attrs[key])
 
@@ -91,13 +94,14 @@ def build(release=False):
     output = ROOT / 'dist'
     output.mkdir(exist_ok=True)
     for asset in sorted(set(check.media)):
-        if not asset.startswith(('media/', 'posters/', 'figures/')) or '..' in Path(asset).parts:
+        if not asset.startswith(('media/', 'posters/', 'figures/', 'hero/')) or '..' in Path(asset).parts:
             raise ValueError('Unexpected media path: ' + asset)
         local = ROOT / asset
         destination = output / asset
-        if release:
+        project_asset = asset.startswith('hero/')
+        if project_asset or release:
             destination.parent.mkdir(parents=True, exist_ok=True)
-            if local.is_file():
+            if project_asset or local.is_file():
                 shutil.copyfile(local, destination)
             else:
                 print('Downloading', asset, flush=True)
