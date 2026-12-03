@@ -89,8 +89,8 @@ def build(release=False):
     check.feed(page)
     if set(check.links) - check.ids:
         raise ValueError('Broken section links: ' + str(set(check.links) - check.ids))
-    if check.videos != 20:
-        raise ValueError('Expected overview and 19 demonstration videos')
+    if check.videos != 26:
+        raise ValueError('Expected overview, 19 demonstration videos, 4 context videos, and 2 interactive walkthroughs')
     output = ROOT / 'dist'
     output.mkdir(exist_ok=True)
     for asset in sorted(set(check.media)):
@@ -98,7 +98,7 @@ def build(release=False):
             raise ValueError('Unexpected media path: ' + asset)
         local = ROOT / asset
         destination = output / asset
-        project_asset = asset.startswith('hero/')
+        project_asset = asset.startswith(('hero/', 'media/context-representation/', 'media/interactive-demos/'))
         if project_asset or release:
             destination.parent.mkdir(parents=True, exist_ok=True)
             if project_asset or local.is_file():
