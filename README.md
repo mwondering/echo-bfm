@@ -45,7 +45,7 @@ python scripts/build.py --release
 
 A release build copies local `media/`, `posters/`, and `figures/` files when available,
 or downloads all 43 referenced assets from the verified upstream commit
-`1bcee96a8b4602a7d4fe29447a724631ebda1b7a`.
+`1b374387a5055b991cac0451d10cd95fe35c0f8d`.
 It writes a self-contained website to `dist/` and enables indexing. A failed
 download stops the build. Release builds require network access unless all assets
 are present locally. The upstream commit is pinned so later filename changes do not break deployments.
