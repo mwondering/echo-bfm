@@ -146,6 +146,15 @@ tbody tr.group th { padding: 9px 11px; border-block: 1px solid #d6d5d1; backgrou
 
 tbody tr.ours td { color: var(--red-deep); font-weight: 750; }
 
+.metric-best {
+  display: inline-block;
+  margin-inline: -.45em;
+  padding: .12em .45em;
+  border-radius: 999px;
+  background: #f8e6e5;
+  font-weight: 800;
+}
+
 tbody tr:last-child td { border-bottom: 0; }
 
 .table-note { margin: 9px 2px 0; color: #687078; font-size: 12px; line-height: 1.55; }
@@ -370,8 +379,8 @@ table { font-size: 12px; }
 
 <tr><td>ECHO-PRE w/o MIAS</td><td>0.9720 ± 0.0005</td><td>331.235 ± 2.132</td><td>32.580 ± 0.018</td><td>1.243 ± 0.003</td><td>4.170 ± 0.008</td></tr>
 
-<tr class="ours"><td>ECHO-PRE</td><td>0.9832 ± 0.0012</td><td>207.995 ± 0.970</td><td>26.595 ± 0.007</td><td>0.932 ± 0.003</td><td>3.036 ± 0.006</td></tr>
-<tr class="ours"><td>ECHO-N</td><td>0.9827 ± 0.0003</td><td>203.149 ± 0.289</td><td>25.577 ± 0.024</td><td>0.917 ± 0.003</td><td>2.956 ± 0.007</td></tr>
+<tr class="ours"><td>ECHO-PRE</td><td><strong class="metric-best">0.9832 ± 0.0012</strong></td><td>207.995 ± 0.970</td><td>26.595 ± 0.007</td><td>0.932 ± 0.003</td><td>3.036 ± 0.006</td></tr>
+<tr class="ours"><td>ECHO-N</td><td>0.9827 ± 0.0003</td><td><strong class="metric-best">203.149 ± 0.289</strong></td><td><strong class="metric-best">25.577 ± 0.024</strong></td><td><strong class="metric-best">0.917 ± 0.003</strong></td><td><strong class="metric-best">2.956 ± 0.007</strong></td></tr>
 
 <tr class="group"><th colspan="6" scope="rowgroup">BONES-SEED-100-HighDynamic</th></tr>
 
@@ -381,7 +390,7 @@ table { font-size: 12px; }
 <tr><td>ECHO-PRE w/o MIAS</td><td>0.4500 ± 0.0100</td><td>365.075 ± 5.270</td><td>64.580 ± 0.025</td><td>4.297 ± 0.042</td><td>11.712 ± 0.145</td></tr>
 
 <tr class="ours"><td>ECHO-PRE</td><td>0.7200 ± 0.0000</td><td>244.772 ± 3.143</td><td>56.521 ± 0.335</td><td>2.801 ± 0.012</td><td>7.507 ± 0.034</td></tr>
-<tr class="ours"><td>ECHO-N</td><td>0.7633 ± 0.0115</td><td>235.410 ± 4.140</td><td>55.392 ± 0.415</td><td>2.766 ± 0.005</td><td>7.360 ± 0.017</td></tr>
+<tr class="ours"><td>ECHO-N</td><td><strong class="metric-best">0.7633 ± 0.0115</strong></td><td><strong class="metric-best">235.410 ± 4.140</strong></td><td><strong class="metric-best">55.392 ± 0.415</strong></td><td><strong class="metric-best">2.766 ± 0.005</strong></td><td><strong class="metric-best">7.360 ± 0.017</strong></td></tr>
 
 </tbody>
 
