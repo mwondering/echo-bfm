@@ -75,23 +75,28 @@ button { font-family: inherit; }
 
 .hero-banner :focus-visible { outline-color: #fff; }
 
-.project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 auto; padding: 16px 24px 0; }
-.project-links a { text-decoration: none; }
-.project-links a:hover { text-decoration: underline; }
+.overview-content { max-width: 860px; }
+.project-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 clamp(14px, 3vw, 32px); padding: 3px 0; margin-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid #e1e5e8; }
+.project-links a { padding-block: 11px; color: #4b6175; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+.project-links a:hover, .project-links a:focus-visible { color: #293e51; text-decoration-color: currentColor; }
 
-.section { padding: 32px 0; }
+.section { padding: clamp(28px, 3.5vw, 44px) 0; }
+#overview { padding-top: 0; }
 .section-title {
   margin: 0 0 24px;
   color: var(--heading);
   text-align: center;
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.125;
+  text-wrap: balance;
 }
-.section-intro { margin: 0 auto 24px; color: #666; text-align: center; font-size: 1.25rem; line-height: 1.25; }
+.section-intro { max-width: 66ch; margin: 0 auto 24px; color: #505b68; text-align: center; font-size: clamp(1rem, 1.6vw, 1.125rem); line-height: 1.5; text-wrap: balance; }
 .section-title + .section-intro { margin-top: -12px; }
 
-.overview, .figures-pair, .is-filterable .video-grid { width: 85%; margin: 0 auto; }
+.overview { margin: 0; }
+.overview figcaption { margin-top: 12px; max-width: 80ch; color: #505b68; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+.figures-pair, .is-filterable .video-grid { width: min(100%, 860px); margin: 0 auto; }
 .overview video, .video-card video {
   display: block;
   width: 100%;
@@ -107,7 +112,6 @@ button { font-family: inherit; }
 .figures-pair { display: grid; gap: 36px; }
 
 .method-content { max-width: 860px; margin-inline: auto; }
-.method-intro { max-width: 65ch; font-size: clamp(1rem, 2vw, 1.1875rem); line-height: 1.45; text-wrap: balance; }
 .pipeline { overflow: hidden; border: 1px solid #e0e5ec; border-radius: 12px; background: #fff; }
 .pipeline img { width: calc(100% - 28px); margin: 14px auto; }
 .pipeline figcaption {
@@ -134,9 +138,6 @@ button { font-family: inherit; }
 .method-step h3 { margin: 0 0 7px; color: var(--heading); font-size: 1.25rem; line-height: 1.2; }
 .method-step p { margin: 0; color: #414c57; font-size: 1rem; line-height: 1.45; }
 
-.results-header { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 32px; margin-bottom: 20px; }
-.results-header .section-title { margin: 0; text-align: left; }
-.result-lede { margin: 0; color: #505b68; font-size: 1.0625rem; line-height: 1.45; }
 .results-table { overflow: hidden; border: 1px solid #dce3e9; border-radius: 12px; }
 .results-table h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; padding: 14px 16px; color: var(--heading); font-size: 1.25rem; line-height: 1.25; }
 .table-number { color: #4b6882; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -201,12 +202,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .hero-title-break { display: none; }
   .authors { font-size: 1.125rem; }
   .affiliations, .author-notes { font-size: .875rem; }
-  .section-title { font-size: 2rem; }
-  .section-intro { font-size: 1.125rem; }
-  .overview, .figures-pair, .is-filterable .video-grid { width: 100%; }
   .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-steps { grid-template-columns: 1fr; gap: 10px; }
-  .results-header { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
 }
 
 @media (max-width: 600px) {
@@ -244,6 +241,8 @@ tbody tr:last-child td { border-bottom: 0; }
 
 </header>
 
+<section class="section" id="overview" aria-labelledby="overview-heading">
+<div class="container overview-content">
 <nav class="project-links" aria-label="Page navigation">
 <a href="#overview">Overview</a>
 <a href="#demos">Demonstrations</a>
@@ -251,13 +250,10 @@ tbody tr:last-child td { border-bottom: 0; }
 <a href="#results">Results</a>
 
 </nav>
-
-<section class="section" id="overview" aria-labelledby="overview-heading">
-<div class="container">
 <h2 class="section-title" id="overview-heading">ECHO Overview</h2>
-<p class="section-intro">ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller. Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</p>
 <figure class="overview">
 <video src="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/media/ECHO_Overview_Web_720p.mp4" poster="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="none" aria-label="ECHO Overview explanatory video"></video>
+<figcaption>ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller. Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</figcaption>
 </figure>
 </div>
 </section>
@@ -292,7 +288,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="container">
 <h2 class="section-title" id="method-heading">Method Pipeline</h2>
 
-<p class="section-intro method-intro">A broad motion-tracking prior supplies the skill; interaction context adjusts how that skill is executed.</p>
+<p class="section-intro">A broad motion-tracking prior supplies the skill; interaction context adjusts how that skill is executed.</p>
 
 <div class="method-content">
 <figure class="figure-panel pipeline">
@@ -343,10 +339,8 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <div class="container">
 
-<header class="results-header">
 <h2 class="section-title" id="results-heading">Experimental Results</h2>
-<p class="result-lede">MIAS improves the pretrained policy on both everyday and high-dynamic motions; CRA further improves tracking precision under nominal dynamics.</p>
-</header>
+<p class="section-intro">MIAS improves the pretrained policy on both everyday and high-dynamic motions; CRA further improves tracking precision under nominal dynamics.</p>
 
 <div class="result-block" id="tracking">
 
