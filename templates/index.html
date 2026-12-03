@@ -50,7 +50,7 @@ text-rendering: optimizeLegibility;
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 68px; }
 
 body { margin: 0; background: var(--paper); color: var(--text); line-height: 1.62; }
 
@@ -59,7 +59,7 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 a { color: var(--red); }
 a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 
-.skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 8px 12px; background: #fff; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 11; padding: 8px 12px; background: #fff; }
 
 .skip:focus { top: 12px; }
 
@@ -67,7 +67,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 
 .prose { width: min(900px, calc(100% - 48px)); margin: 0 auto; }
 
-.topbar { border-bottom: 1px solid var(--rule); background: rgba(248,248,246,.96); }
+.topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--rule); background: var(--paper); }
 .topbar-inner { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 
 .topbar .brand { color: var(--red); font-size: 19px; font-weight: 800; letter-spacing: -.035em; text-decoration: none; }
@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .topbar nav a { color: #4e535b; font-size: 13px; font-weight: 700; text-decoration: none; }
 
 .topbar nav a:hover { color: var(--red); }
-.hero { padding-bottom: 74px; text-align: center; }
+.hero { text-align: center; }
 
 .hero-banner {
   position: relative;
@@ -113,6 +113,8 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .hero-links a { display: inline-flex; min-width: 94px; justify-content: center; padding: 7px 17px; border: 1px solid #ffffff60; border-radius: 22px; background: #1713198c; color: white; font-size: 13px; font-weight: 700; text-decoration: none; }
 
 .hero-links a:hover { background: var(--red); }
+.hero-links .hero-primary { border-color: #f7cbc6; background: #f7cbc6; color: #401b23; }
+.hero-links .hero-primary:hover { background: #ffe0db; }
 
 .hero-motion {
   position: absolute;
@@ -131,19 +133,17 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .hero-motion:hover { background: #302831; }
 .hero-banner a:focus-visible, .hero-motion:focus-visible { outline-color: #fff; }
 
-.overview { max-width: 1010px; margin: 40px auto 0; }
+.section { padding: 72px 0 78px; border-top: 1px solid var(--rule); }
+.section-tint { background: var(--soft); }
+.section-title { margin: 0 auto 15px; color: var(--ink); text-align: center; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.04em; }
 
-.overview-heading { margin: 0 0 13px; color: var(--ink); font-size: 20px; font-weight: 750; }
-.overview video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 8px; background: #202124; box-shadow: 0 8px 25px rgba(0,0,0,.12); object-fit: cover; }
+.section-intro { max-width: 850px; margin: 0 auto 30px; color: #5a626a; text-align: center; font-size: 16px; }
 
-.hero-summary { max-width: 1160px; margin: 28px auto 0; color: #444a51; font-size: clamp(13px, 1.35vw, 16px); line-height: 1.65; text-align: center; }
-
-.hero-summary-line { display: block; white-space: normal; }
-
-.section { padding: 66px 0 75px; border-top: 1px solid var(--rule); scroll-margin-top: 20px; }
-.section-title { display: table; max-width: 100%; margin: 0 auto 30px; padding-bottom: 7px; border-bottom: 3px solid #ba7547; color: var(--red); text-align: center; font-size: clamp(27px, 3.2vw, 37px); line-height: 1.2; letter-spacing: -.025em; }
-
-.section-intro { max-width: 850px; margin: -9px auto 31px; color: #5a626a; text-align: center; font-size: 16px; }
+.overview-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.overview-layout .section-title { text-align: left; }
+.overview-copy { max-width: 46ch; margin: 0; color: #535b63; font-size: 16px; }
+.overview { margin: 0; }
+.overview video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #202124; box-shadow: 0 8px 25px rgba(0,0,0,.12); object-fit: cover; }
 .figure-panel { margin: 0; padding: 18px; border: 1px solid #eae9e6; border-radius: 12px; background: #fff; box-shadow: 0 9px 25px rgba(35,35,35,.045); }
 
 .figure-panel img { display: block; width: 100%; height: auto; }
@@ -200,14 +200,16 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .figures-pair img { width: 100%; }
 
-.mini-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 0 auto 28px; }
+.mini-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 24px auto 28px; }
 
-.mini-nav a { padding: 7px 11px; border: 1px solid #d5d6d2; border-radius: 5px; color: #515a61; background: white; font-size: 13px; text-decoration: none; }
+.mini-nav a { padding: 8px 15px; border: 1px solid #d5d6d2; border-radius: 999px; color: #343940; background: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
 
 .mini-nav a:hover { border-color: var(--red); color: var(--red); }
+.mini-nav a[aria-current="true"] { border-color: var(--red-deep); background: var(--red-deep); color: #fff; }
 
-.gallery-group { padding-top: 37px; scroll-margin-top: 20px; }
-.gallery-group + .gallery-group { margin-top: 48px; border-top: 1px solid var(--rule); }
+.gallery-group + .gallery-group { margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.is-filterable .gallery-group { margin-top: 0; padding-top: 0; border-top: 0; }
+.is-filterable .gallery-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .gallery-header { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
 
@@ -216,16 +218,19 @@ tbody tr:last-child td { border-bottom: 0; }
 .gallery-header span { color: #8a8e91; font-size: 12px; white-space: nowrap; }
 
 .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-.video-card { margin: 0; padding: 10px; border: 1px solid #eae9e6; border-radius: 10px; background: #fff; box-shadow: 0 6px 19px rgba(30,30,30,.045); }
+.video-card { margin: 0; overflow: hidden; border: 1px solid #e3e1dd; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(30,30,30,.05); }
 
-.video-card video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 6px; background: #252525; object-fit: cover; }
+.video-card video { display: block; width: 100%; aspect-ratio: 16/9; background: #252525; object-fit: cover; }
+.video-card video:focus-visible { outline-offset: -4px; }
 
-.video-card figcaption { padding: 11px 4px 2px; }
+.video-card figcaption { padding: 12px 14px; }
 
 .video-card figcaption strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.35; }
 
 @media (max-width: 920px) {
 .method-steps { grid-template-columns: 1fr; gap: 20px; }
+.overview-layout { grid-template-columns: 1fr; }
+.overview-copy { max-width: 68ch; }
 
 .figures-pair { grid-template-columns: 1fr; }
 
@@ -243,8 +248,6 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .topbar nav a { font-size: 11px; }
 
-.hero { padding-bottom: 55px; }
-
 .hero-banner { min-height: 0; padding: 48px 0 74px; }
 .hero h1 { font-size: clamp(25px, 6vw, 29px); }
 .hero-title-break { display: none; }
@@ -253,14 +256,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .hero-links { gap: 8px; }
 .hero-links a { min-width: 72px; padding-inline: 12px; }
 
-.overview { margin-top: 30px; }
-.hero-summary { font-size: 15px; }
-
-.hero-summary-line { white-space: normal; }
-
 .section { padding: 48px 0 55px; }
-
-.section-title { margin-bottom: 25px; }
 
 .section-intro { font-size: 14px; }
 
@@ -268,7 +264,8 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .gallery-header h3 { font-size: 20px; }
 
-.video-grid { grid-template-columns: 1fr; }
+.video-grid { grid-template-columns: 1fr; gap: 14px; }
+.mini-nav a { padding: 6px 11px; font-size: 13px; }
 
 .table-scroll { margin-inline: -15px; width: calc(100% + 30px); border-radius: 0; }
 
@@ -297,13 +294,13 @@ table { font-size: 12px; }
 
 <nav aria-label="Page navigation">
 
+<a href="#demos">Demos</a>
+
 <a href="#overview">Overview</a>
 
 <a href="#method">Method</a>
 
 <a href="#results">Results</a>
-
-<a href="#demos">Demo gallery</a>
 
 </nav>
 
@@ -323,32 +320,54 @@ table { font-size: 12px; }
 {{AUTHORS}}
 
 <div class="hero-links">
+<a class="hero-primary" href="#demos">Watch demos</a>
+
 <a href="https://github.com/mwondering/echo-bfm">GitHub</a>
 {{PAPER}}
-
-<a href="#method">Method</a>
-
-<a href="#results">Results</a>
-
-<a href="#demos">Videos</a>
 
 </div>
 </div>
 <button class="hero-motion" id="hero-motion" type="button" aria-controls="hero-backdrop" hidden>Play background</button>
 </div>
 
+</header>
+
+<section class="section section-tint" id="demos" aria-labelledby="demos-heading">
+
 <div class="container">
-<figure class="overview" id="overview">
 
-<h2 class="overview-heading">ECHO Overview</h2>
-<video src="media/ECHO_Overview_Web_720p.mp4" poster="posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="metadata" aria-label="ECHO Overview explanatory video"></video>
+<h2 class="section-title" id="demos-heading">Demonstration Gallery</h2>
 
-</figure>
-<p class="hero-summary"><span class="hero-summary-line">ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller.</span><span class="hero-summary-line">Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</span></p>
+<nav class="mini-nav" aria-label="Demo categories">
 
+<a href="#extreme-acrobatics">Extreme acrobatics</a>
+
+<a href="#ground-interaction">Ground interaction</a>
+
+<a href="#terrain-interaction">Terrain interaction</a>
+
+<a href="#in-context">In-context</a>
+
+</nav>
+<section class="gallery-group" id="extreme-acrobatics" aria-labelledby="extreme-acrobatics-heading"><div class="gallery-header"><h3 id="extreme-acrobatics-heading">Extreme acrobatics</h3><span>6 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/extreme-acrobatics/backflip.mp4" poster="posters/extreme-acrobatics/backflip.jpg" controls playsinline preload="none" aria-label="Backflip demonstration"></video><figcaption><strong>Backflip</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/cartwheel-anon.mp4" poster="posters/extreme-acrobatics/cartwheel-anon.jpg" controls playsinline preload="none" aria-label="Cartwheel demonstration"></video><figcaption><strong>Cartwheel</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/front-flip-anon.mp4" poster="posters/extreme-acrobatics/front-flip-anon.jpg" controls playsinline preload="none" aria-label="Front flip demonstration"></video><figcaption><strong>Front flip</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/teleop_backflip_terrain.mp4" poster="posters/extreme-acrobatics/teleop_backflip_terrain.jpg" controls playsinline preload="none" aria-label="Teleop backflip on terrain demonstration"></video><figcaption><strong>Teleop backflip on terrain</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/teleop_jump_terrain.mp4" poster="posters/extreme-acrobatics/teleop_jump_terrain.jpg" controls playsinline preload="none" aria-label="Teleop jump on terrain demonstration"></video><figcaption><strong>Teleop jump on terrain</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/teleop_sideflip_terrain.mp4" poster="posters/extreme-acrobatics/teleop_sideflip_terrain.jpg" controls playsinline preload="none" aria-label="Teleop sideflip on terrain demonstration"></video><figcaption><strong>Teleop sideflip on terrain</strong></figcaption></figure></div></section>
+<section class="gallery-group" id="ground-interaction" aria-labelledby="ground-interaction-heading"><div class="gallery-header"><h3 id="ground-interaction-heading">Ground interaction</h3><span>3 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/ground-interaction/crawl.mp4" poster="posters/ground-interaction/crawl.jpg" controls playsinline preload="none" aria-label="Crawl demonstration"></video><figcaption><strong>Crawl</strong></figcaption></figure><figure class="video-card"><video src="media/ground-interaction/push-up.mp4" poster="posters/ground-interaction/push-up.jpg" controls playsinline preload="none" aria-label="Push-up demonstration"></video><figcaption><strong>Push-up</strong></figcaption></figure><figure class="video-card"><video src="media/ground-interaction/sit-up.mp4" poster="posters/ground-interaction/sit-up.jpg" controls playsinline preload="none" aria-label="Sit-up demonstration"></video><figcaption><strong>Sit-up</strong></figcaption></figure></div></section>
+<section class="gallery-group" id="terrain-interaction" aria-labelledby="terrain-interaction-heading"><div class="gallery-header"><h3 id="terrain-interaction-heading">Terrain interaction</h3><span>4 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/terrain-interaction/climb_box.mp4" poster="posters/terrain-interaction/climb_box.jpg" controls playsinline preload="none" aria-label="Climb box demonstration"></video><figcaption><strong>Climb box</strong></figcaption></figure><figure class="video-card"><video src="media/terrain-interaction/sitdown_box.mp4" poster="posters/terrain-interaction/sitdown_box.jpg" controls playsinline preload="none" aria-label="Sit down on box demonstration"></video><figcaption><strong>Sit down on box</strong></figcaption></figure><figure class="video-card"><video src="media/terrain-interaction/slope.mp4" poster="posters/terrain-interaction/slope.jpg" controls playsinline preload="none" aria-label="Slope demonstration"></video><figcaption><strong>Slope</strong></figcaption></figure><figure class="video-card"><video src="media/terrain-interaction/stairs.mp4" poster="posters/terrain-interaction/stairs.jpg" controls playsinline preload="none" aria-label="Stairs demonstration"></video><figcaption><strong>Stairs</strong></figcaption></figure></div></section>
+<section class="gallery-group" id="in-context" aria-labelledby="in-context-heading"><div class="gallery-header"><h3 id="in-context-heading">In-context</h3><span>6 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/in-context/incontext-process.mp4" poster="posters/in-context/incontext-process.jpg" controls playsinline preload="none" aria-label="In-context process demonstration"></video><figcaption><strong>In-context process</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/full_loaded_walk.mp4" poster="posters/in-context/full_loaded_walk.jpg" controls playsinline preload="none" aria-label="Full loaded walk demonstration"></video><figcaption><strong>Full loaded walk</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/full_loaded_kneel.mp4" poster="posters/in-context/full_loaded_kneel.jpg" controls playsinline preload="none" aria-label="Full loaded kneel demonstration"></video><figcaption><strong>Full loaded kneel</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/legloaded_kneel_sitgetup.mp4" poster="posters/in-context/legloaded_kneel_sitgetup.jpg" controls playsinline preload="none" aria-label="Leg loaded kneel, sit, get up demonstration"></video><figcaption><strong>Leg loaded kneel, sit, get up</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/heavy_mani_full.mp4" poster="posters/in-context/heavy_mani_full.jpg" controls playsinline preload="none" aria-label="Heavy manipulation · full demonstration"></video><figcaption><strong>Heavy manipulation · full</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/heavy_mani_detail.mp4" poster="posters/in-context/heavy_mani_detail.jpg" controls playsinline preload="none" aria-label="Heavy manipulation · detail demonstration"></video><figcaption><strong>Heavy manipulation · detail</strong></figcaption></figure></div></section>
 </div>
 
-</header>
+</section>
+
+<section class="section" id="overview" aria-labelledby="overview-heading">
+<div class="container overview-layout">
+<div>
+<h2 class="section-title" id="overview-heading">ECHO Overview</h2>
+<p class="overview-copy">ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller. Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</p>
+</div>
+<figure class="overview">
+<video src="media/ECHO_Overview_Web_720p.mp4" poster="posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="none" aria-label="ECHO Overview explanatory video"></video>
+</figure>
+</div>
+</section>
 
 <section class="section" id="method" aria-labelledby="method-heading">
 
@@ -400,7 +419,7 @@ table { font-size: 12px; }
 
 </section>
 
-<section class="section" id="results" aria-labelledby="results-heading">
+<section class="section section-tint" id="results" aria-labelledby="results-heading">
 
 <div class="container">
 
@@ -484,32 +503,6 @@ table { font-size: 12px; }
 
 </section>
 
-<section class="section" id="demos" aria-labelledby="demos-heading">
-
-<div class="container">
-
-<h2 class="section-title" id="demos-heading">Demonstration Gallery</h2>
-<p class="section-intro">Explore acrobatics, ground and terrain interaction, and in-context adaptation.</p>
-
-<nav class="mini-nav" aria-label="Demo categories">
-
-<a href="#extreme-acrobatics">Extreme acrobatics</a>
-
-<a href="#ground-interaction">Ground interaction</a>
-
-<a href="#terrain-interaction">Terrain interaction</a>
-
-<a href="#in-context">In-context</a>
-
-</nav>
-<section class="gallery-group" id="extreme-acrobatics" aria-labelledby="extreme-acrobatics-heading"><div class="gallery-header"><h3 id="extreme-acrobatics-heading">Extreme acrobatics</h3><span>6 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/extreme-acrobatics/backflip.mp4" poster="posters/extreme-acrobatics/backflip.jpg" controls playsinline preload="none" aria-label="Backflip demonstration"></video><figcaption><strong>Backflip</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/cartwheel-anon.mp4" poster="posters/extreme-acrobatics/cartwheel-anon.jpg" controls playsinline preload="none" aria-label="Cartwheel demonstration"></video><figcaption><strong>Cartwheel</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/front-flip-anon.mp4" poster="posters/extreme-acrobatics/front-flip-anon.jpg" controls playsinline preload="none" aria-label="Front flip demonstration"></video><figcaption><strong>Front flip</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/teleop_backflip_terrain.mp4" poster="posters/extreme-acrobatics/teleop_backflip_terrain.jpg" controls playsinline preload="none" aria-label="Teleop backflip on terrain demonstration"></video><figcaption><strong>Teleop backflip on terrain</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/teleop_jump_terrain.mp4" poster="posters/extreme-acrobatics/teleop_jump_terrain.jpg" controls playsinline preload="none" aria-label="Teleop jump on terrain demonstration"></video><figcaption><strong>Teleop jump on terrain</strong></figcaption></figure><figure class="video-card"><video src="media/extreme-acrobatics/teleop_sideflip_terrain.mp4" poster="posters/extreme-acrobatics/teleop_sideflip_terrain.jpg" controls playsinline preload="none" aria-label="Teleop sideflip on terrain demonstration"></video><figcaption><strong>Teleop sideflip on terrain</strong></figcaption></figure></div></section>
-<section class="gallery-group" id="ground-interaction" aria-labelledby="ground-interaction-heading"><div class="gallery-header"><h3 id="ground-interaction-heading">Ground interaction</h3><span>3 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/ground-interaction/crawl.mp4" poster="posters/ground-interaction/crawl.jpg" controls playsinline preload="none" aria-label="Crawl demonstration"></video><figcaption><strong>Crawl</strong></figcaption></figure><figure class="video-card"><video src="media/ground-interaction/push-up.mp4" poster="posters/ground-interaction/push-up.jpg" controls playsinline preload="none" aria-label="Push-up demonstration"></video><figcaption><strong>Push-up</strong></figcaption></figure><figure class="video-card"><video src="media/ground-interaction/sit-up.mp4" poster="posters/ground-interaction/sit-up.jpg" controls playsinline preload="none" aria-label="Sit-up demonstration"></video><figcaption><strong>Sit-up</strong></figcaption></figure></div></section>
-<section class="gallery-group" id="terrain-interaction" aria-labelledby="terrain-interaction-heading"><div class="gallery-header"><h3 id="terrain-interaction-heading">Terrain interaction</h3><span>4 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/terrain-interaction/climb_box.mp4" poster="posters/terrain-interaction/climb_box.jpg" controls playsinline preload="none" aria-label="Climb box demonstration"></video><figcaption><strong>Climb box</strong></figcaption></figure><figure class="video-card"><video src="media/terrain-interaction/sitdown_box.mp4" poster="posters/terrain-interaction/sitdown_box.jpg" controls playsinline preload="none" aria-label="Sit down on box demonstration"></video><figcaption><strong>Sit down on box</strong></figcaption></figure><figure class="video-card"><video src="media/terrain-interaction/slope.mp4" poster="posters/terrain-interaction/slope.jpg" controls playsinline preload="none" aria-label="Slope demonstration"></video><figcaption><strong>Slope</strong></figcaption></figure><figure class="video-card"><video src="media/terrain-interaction/stairs.mp4" poster="posters/terrain-interaction/stairs.jpg" controls playsinline preload="none" aria-label="Stairs demonstration"></video><figcaption><strong>Stairs</strong></figcaption></figure></div></section>
-<section class="gallery-group" id="in-context" aria-labelledby="in-context-heading"><div class="gallery-header"><h3 id="in-context-heading">In-context</h3><span>6 videos</span></div><div class="video-grid"><figure class="video-card"><video src="media/in-context/incontext-process.mp4" poster="posters/in-context/incontext-process.jpg" controls playsinline preload="none" aria-label="In-context process demonstration"></video><figcaption><strong>In-context process</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/full_loaded_walk.mp4" poster="posters/in-context/full_loaded_walk.jpg" controls playsinline preload="none" aria-label="Full loaded walk demonstration"></video><figcaption><strong>Full loaded walk</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/full_loaded_kneel.mp4" poster="posters/in-context/full_loaded_kneel.jpg" controls playsinline preload="none" aria-label="Full loaded kneel demonstration"></video><figcaption><strong>Full loaded kneel</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/legloaded_kneel_sitgetup.mp4" poster="posters/in-context/legloaded_kneel_sitgetup.jpg" controls playsinline preload="none" aria-label="Leg loaded kneel, sit, get up demonstration"></video><figcaption><strong>Leg loaded kneel, sit, get up</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/heavy_mani_full.mp4" poster="posters/in-context/heavy_mani_full.jpg" controls playsinline preload="none" aria-label="Heavy manipulation · full demonstration"></video><figcaption><strong>Heavy manipulation · full</strong></figcaption></figure><figure class="video-card"><video src="media/in-context/heavy_mani_detail.mp4" poster="posters/in-context/heavy_mani_detail.jpg" controls playsinline preload="none" aria-label="Heavy manipulation · detail demonstration"></video><figcaption><strong>Heavy manipulation · detail</strong></figcaption></figure></div></section>
-</div>
-
-</section>
-
 </main>
 <footer class="site-footer"><div class="container">ECHO · <a href="https://github.com/mwondering/echo-bfm">Project repository</a></div></footer>
 
@@ -517,18 +510,50 @@ table { font-size: 12px; }
 
 const controlledVideos = document.querySelectorAll('video[controls]');
 controlledVideos.forEach(video => {
-
-video.addEventListener('play', () => {
-
-controlledVideos.forEach(other => {
-
-if (other !== video && !other.paused) other.pause();
-
+  video.addEventListener('play', () => {
+    controlledVideos.forEach(other => {
+      if (other !== video && !other.paused) other.pause();
+    });
+  });
 });
 
-});
+const gallery = document.getElementById('demos');
+const categoryLinks = [...gallery.querySelectorAll('.mini-nav a')];
+const categories = categoryLinks.map(link => ({ link, panel: document.getElementById(link.hash.slice(1)) }));
 
+function showCategory(activeCategory) {
+  categories.forEach(category => {
+    const active = category === activeCategory;
+    category.panel.hidden = !active;
+    if (active) {
+      category.link.setAttribute('aria-current', 'true');
+    } else {
+      category.link.removeAttribute('aria-current');
+      category.panel.querySelectorAll('video').forEach(video => {
+        if (!video.paused) video.pause();
+      });
+    }
+  });
+}
+
+function categoryFromHash() {
+  return categories.find(category => category.link.hash === location.hash);
+}
+
+categories.forEach(category => {
+  category.link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showCategory(category);
+    if (category.link.hash !== location.hash) history.pushState(null, '', category.link.hash);
+  });
 });
+window.addEventListener('hashchange', () => {
+  const category = categoryFromHash();
+  if (category) showCategory(category);
+});
+showCategory(categoryFromHash() ?? categories[0]);
+gallery.classList.add('is-filterable');
 
 const backdrop = document.getElementById('hero-backdrop');
 const motionButton = document.getElementById('hero-motion');
