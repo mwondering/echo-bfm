@@ -1,7 +1,6 @@
 # ECHO project website
 
-Public project-page source prepared for `mwondering/echo-bfm`, based on the
-[original ECHO website](https://github.com/echo-bfm/echoweb).
+Public project-page source prepared for `mwondering/echo-bfm`.
 It preserves the original visual style, research figures, numerical results,
 overview video, and 19 demonstration videos.
 
