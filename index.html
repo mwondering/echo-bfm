@@ -13,264 +13,177 @@
 
 <meta name="description" content="ECHO project page: method pipeline, experimental results, figures, and whole-body control demonstrations.">
 
-<meta name="theme-color" content="#f8f8f6">
+<meta name="theme-color" content="#ffffff">
 
 <title>ECHO — In-Context Behavior Foundation Model for Humanoid Whole-Body Control</title>
 
 <style>
 
 :root {
-
-color-scheme: light;
-
---paper: #f8f8f6;
-
---white: #fff;
-
---ink: #1f2329;
-
---text: #353a42;
-
---muted: #667079;
-
---red: #8e1b27;
---red-deep: #72121d;
-
---rule: #e2e2df;
-
---soft: #f1f1ee;
-
-font-family: Arial, Helvetica, sans-serif;
-
-font-synthesis: none;
-
-text-rendering: optimizeLegibility;
-
+  color-scheme: light;
+  font-family: "Times New Roman", Times, serif;
+  color: #4a4a4a;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  --heading: #363636;
+  --link: #3273dc;
+  --selection: #209cee;
+  --rule: #dbdbdb;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; scroll-padding-top: 68px; }
-
-body { margin: 0; background: var(--paper); color: var(--text); line-height: 1.62; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; }
 h1, h2, h3, h4, p, figure { margin-top: 0; }
+a { color: var(--link); }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 
-a { color: var(--red); }
-a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
-
-.skip { position: absolute; left: 12px; top: -60px; z-index: 11; padding: 8px 12px; background: #fff; }
-
+.skip { position: absolute; z-index: 10; top: -60px; left: 12px; padding: 8px 12px; background: #fff; }
 .skip:focus { top: 12px; }
 
-.container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
-
-.prose { width: min(900px, calc(100% - 48px)); margin: 0 auto; }
-
-.topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--rule); background: var(--paper); }
-.topbar-inner { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-
-.topbar .brand { color: var(--red); font-size: 19px; font-weight: 800; letter-spacing: -.035em; text-decoration: none; }
-
-.topbar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 24px; }
-
-.topbar nav a { color: #4e535b; font-size: 13px; font-weight: 700; text-decoration: none; }
-
-.topbar nav a:hover { color: var(--red); }
-.hero { text-align: center; }
+.container { width: min(960px, calc(100% - 48px)); margin-inline: auto; }
 
 .hero-banner {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: clamp(485px, 49vw, 660px);
-  padding: 68px 0 82px;
+  aspect-ratio: 5 / 3;
+  padding: 24px 0 42px;
   overflow: hidden;
-  background: #181a1e;
+  background: #222;
   color: #fff;
+  text-align: center;
 }
 
 .hero-backdrop, .hero-banner::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-backdrop { z-index: -2; object-fit: cover; pointer-events: none; }
-.hero-banner::after {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(15, 17, 22, .41), rgba(15, 17, 22, .71) 45%, rgba(15, 17, 22, .62));
-}
+.hero-backdrop { z-index: -2; display: block; object-fit: cover; pointer-events: none; }
+.hero-banner::after { content: ""; z-index: -1; background: rgba(0, 0, 0, .25); }
 
-.hero h1 { max-width: 1000px; margin: 0 auto; font-size: clamp(28px, 3.6vw, 50px); font-weight: 750; line-height: 1.16; letter-spacing: -.033em; }
-.hero h1 span { display: block; margin-bottom: .12em; color: #ffd1cc; font-size: 1.75em; line-height: 1; }
+.hero-copy { width: min(1344px, calc(100% - 48px)); text-shadow: 2px 2px 4px #000c; }
+.hero-title { margin: 0 0 .3rem; font-size: 7rem; font-weight: 600; line-height: 1.125; }
+.hero-subtitle { margin: 0 0 1.2rem; color: #ffffffe6; font-size: 2.2rem; font-weight: 400; line-height: 1.25; }
 
-.authors { margin: 22px auto 0; max-width: 900px; font-size: 18px; }
-.authors a { color: inherit; text-underline-offset: .18em; }
+.authors { margin: 0 auto .3rem; font-size: 1.5rem; line-height: 1.5; }
+.authors a { color: inherit; text-decoration: none; }
+.authors a:hover { text-decoration: underline; }
 .author { display: inline-block; }
-.affiliations { margin: 10px auto 0; color: #f1eef0; font-size: 14px; }
-.author-notes { margin: 8px 0 0; color: #f1eef0; font-size: 13px; }
-.site-footer { padding: 30px 0; border-top: 1px solid var(--rule); text-align: center; color: var(--muted); font-size: 13px; }
+.affiliations { margin: .2rem 0 0; font-size: 1rem; line-height: 1.3; }
+.author-notes { margin: .5rem 0 0; font-size: 1rem; }
 
-.hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
-.hero-links a { display: inline-flex; min-width: 94px; justify-content: center; padding: 7px 17px; border: 1px solid #ffffff60; border-radius: 22px; background: #1713198c; color: white; font-size: 13px; font-weight: 700; text-decoration: none; }
+.hero-banner :focus-visible { outline-color: #fff; }
 
-.hero-links a:hover { background: var(--red); }
-.hero-links .hero-primary { border-color: #f7cbc6; background: #f7cbc6; color: #401b23; }
-.hero-links .hero-primary:hover { background: #ffe0db; }
+.project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 auto; padding: 16px 24px 0; }
+.project-links a { text-decoration: none; }
+.project-links a:hover { text-decoration: underline; }
 
-.hero-motion {
-  position: absolute;
-  right: clamp(15px, 3vw, 40px);
-  bottom: 18px;
-  min-height: 32px;
-  padding: 4px 11px;
-  border: 1px solid #ffffff72;
-  border-radius: 18px;
-  background: #171319d9;
-  color: #fff;
-  font: 600 12px/1.3 Arial, Helvetica, sans-serif;
-  cursor: pointer;
+.section { padding: 32px 0; }
+.section-title {
+  margin: 0 0 24px;
+  color: var(--heading);
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.125;
+}
+.section-intro { margin: 0 auto 24px; color: #666; text-align: center; font-size: 1.25rem; line-height: 1.25; }
+.section-title + .section-intro { margin-top: -12px; }
+
+.overview, .pipeline, .figures-pair, .is-filterable .video-grid { width: 85%; margin: 0 auto; }
+.overview video, .video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #222;
+  object-fit: contain;
 }
 
-.hero-motion:hover { background: #302831; }
-.hero-banner a:focus-visible, .hero-motion:focus-visible { outline-color: #fff; }
-
-.section { padding: 72px 0 78px; border-top: 1px solid var(--rule); }
-.section-tint { background: var(--soft); }
-.section-title { margin: 0 auto 15px; color: var(--ink); text-align: center; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.04em; }
-
-.section-intro { max-width: 850px; margin: 0 auto 30px; color: #5a626a; text-align: center; font-size: 16px; }
-
-.overview-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
-.overview-layout .section-title { text-align: left; }
-.overview-copy { max-width: 46ch; margin: 0; color: #535b63; font-size: 16px; }
-.overview { margin: 0; }
-.overview video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #202124; box-shadow: 0 8px 25px rgba(0,0,0,.12); object-fit: cover; }
-.figure-panel { margin: 0; padding: 18px; border: 1px solid #eae9e6; border-radius: 12px; background: #fff; box-shadow: 0 9px 25px rgba(35,35,35,.045); }
-
+.figure-panel { margin: 0 auto; }
 .figure-panel img { display: block; width: 100%; height: auto; }
+.figure-panel figcaption { margin: 10px 0 0; color: #666; font-size: 1rem; }
+.figures-pair { display: grid; gap: 36px; }
 
-.figure-panel figcaption { margin: 12px 4px 0; color: #5e656c; font-size: 13px; line-height: 1.55; }
+.method-steps { display: grid; gap: 20px; max-width: 720px; margin: 30px auto 0; text-align: center; }
+.method-step small { display: block; margin-bottom: 4px; color: #666; font-size: .875rem; }
+.method-step h3, .result-block h3 { margin: 0 0 8px; color: var(--heading); font-size: 1.5rem; font-weight: 600; }
+.method-step p { margin: 0; }
 
-.figure-panel figcaption strong { color: var(--ink); }
+.result-block h3 { text-align: center; }
+.result-lede { max-width: 780px; margin: 0 auto 20px; color: #666; text-align: center; }
+.finding { margin: 18px 0 0; text-align: center; }
 
-.pipeline { max-width: 1100px; margin: 0 auto; }
-.method-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 27px; max-width: 1070px; margin: 35px auto 0; }
-
-.method-step { padding-left: 18px; border-left: 3px solid var(--red); }
-
-.method-step small { display: block; margin-bottom: 7px; color: var(--red); font-size: 12px; font-weight: 800; letter-spacing: .09em; }
-
-.method-step h3 { margin: 0 0 7px; color: var(--ink); font-size: 18px; line-height: 1.35; }
-
-.method-step p { margin: 0; color: #535b63; font-size: 14px; }
-.result-block h3 { margin: 0 0 10px; color: #252a30; font-size: clamp(21px, 2.25vw, 27px); text-align: center; }
-
-.result-lede { max-width: 880px; margin: 0 auto 22px; color: #5a626a; text-align: center; font-size: 15px; }
-
-.finding { max-width: 960px; margin: 23px auto 0; padding: 13px 18px; border-left: 4px solid var(--red); border-radius: 3px; background: #f0f0ed; color: #3b424a; font-size: 15px; }
-
-.finding strong { color: var(--ink); }
-.table-scroll { width: 100%; overflow-x: auto; border: 1px solid #dededb; border-radius: 7px; background: #fff; }
-
-table { width: 100%; min-width: 870px; border-collapse: collapse; color: #343940; font-size: 13px; font-variant-numeric: tabular-nums; }
-
-th, td { padding: 9px 11px; border-bottom: 1px solid #e7e7e4; text-align: right; white-space: nowrap; }
-
+.table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; }
+table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px; border-bottom: 1px solid #e8e8e8; text-align: right; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
-
-thead th { color: var(--ink); background: #f0f0ed; font-weight: 750; }
-tbody tr.group th { padding: 9px 11px; border-block: 1px solid #d6d5d1; background: #f8f8f5; color: #454a50; text-align: left; font-size: 12px; letter-spacing: .02em; }
-
-tbody tr.ours td { color: var(--red-deep); font-weight: 750; }
-
+thead th { color: var(--heading); background: #f5f5f5; }
+tbody tr.group th { background: #fafafa; color: var(--heading); font-size: .95rem; }
+tbody tr.ours td:first-child { font-weight: 700; }
+tbody tr:last-child td { border-bottom: 0; }
 .metric-best {
   display: inline-block;
   margin-inline: -.45em;
-  padding: .12em .45em;
+  padding: .1em .45em;
   border-radius: 999px;
-  background: #f8e6e5;
-  font-weight: 800;
+  background: #e6f3fd;
+  color: #184d78;
+  font-weight: 700;
 }
+.table-note { margin: 8px 0 0; color: #666; font-size: .875rem; }
 
-tbody tr:last-child td { border-bottom: 0; }
+.mini-nav, .clip-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.mini-nav { margin: 0 auto 1.25rem; }
+.mini-nav a, .clip-list button {
+  border: 2px solid var(--rule);
+  border-radius: 24px;
+  background: #fff;
+  color: #4a4a4a;
+  cursor: pointer;
+  line-height: 1;
+}
+.mini-nav a { padding: .55rem 1.4rem; font-size: 1rem; font-weight: 500; text-decoration: none; }
+.mini-nav a:hover, .clip-list button:hover { border-color: var(--selection); color: #1474b2; }
+.mini-nav a[aria-current="true"] { border-color: var(--selection); background: var(--selection); color: #fff; box-shadow: 0 2px 12px #209cee4d; }
 
-.table-note { margin: 9px 2px 0; color: #687078; font-size: 12px; line-height: 1.55; }
+.gallery-group + .gallery-group { margin-top: 28px; }
+.gallery-header { margin-bottom: 14px; text-align: center; }
+.gallery-header h3 { margin: 0; color: var(--heading); font-size: 1.5rem; }
+.gallery-header span { color: #666; font-size: .875rem; }
+.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.video-card { margin: 0; text-align: center; }
+.video-card figcaption { margin-top: 8px; }
 
-.figures-pair { display: grid; grid-template-columns: .93fr 1.07fr; gap: 18px; align-items: start; margin: 29px 0 24px; }
-.figures-pair .figure-panel { height: 100%; }
-
-.figures-pair img { width: 100%; }
-
-.mini-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 24px auto 28px; }
-
-.mini-nav a { padding: 8px 15px; border: 1px solid #d5d6d2; border-radius: 999px; color: #343940; background: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
-
-.mini-nav a:hover { border-color: var(--red); color: var(--red); }
-.mini-nav a[aria-current="true"] { border-color: var(--red-deep); background: var(--red-deep); color: #fff; }
-
-.gallery-group + .gallery-group { margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--rule); }
-.is-filterable .gallery-group { margin-top: 0; padding-top: 0; border-top: 0; }
+.is-filterable .gallery-group { margin-top: 0; }
 .is-filterable .gallery-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.is-filterable .video-grid { display: block; }
+.clip-list { margin: 12px auto 0; }
+.clip-list button { padding: .4rem .8rem; font-size: .875rem; }
+.clip-list button[aria-pressed="true"] { border-color: #b4dbfa; background: #ebf6ff; color: #184d78; }
 
-.gallery-header { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.site-footer { margin-top: 16px; padding: 32px 24px; background: #fafafa; text-align: center; }
 
-.gallery-header h3 { margin: 0; color: var(--ink); font-size: 23px; }
-
-.gallery-header span { color: #8a8e91; font-size: 12px; white-space: nowrap; }
-
-.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-.video-card { margin: 0; overflow: hidden; border: 1px solid #e3e1dd; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(30,30,30,.05); }
-
-.video-card video { display: block; width: 100%; aspect-ratio: 16/9; background: #252525; object-fit: cover; }
-.video-card video:focus-visible { outline-offset: -4px; }
-
-.video-card figcaption { padding: 12px 14px; }
-
-.video-card figcaption strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.35; }
-
-@media (max-width: 920px) {
-.method-steps { grid-template-columns: 1fr; gap: 20px; }
-.overview-layout { grid-template-columns: 1fr; }
-.overview-copy { max-width: 68ch; }
-
-.figures-pair { grid-template-columns: 1fr; }
-
-.video-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-
+@media (max-width: 768px) {
+  .hero-banner { aspect-ratio: auto; min-height: 100svh; padding: 44px 0 64px; }
+  .hero-copy { width: calc(100% - 32px); }
+  .hero-title { margin-bottom: .9rem; font-size: 3rem; line-height: 1.05; }
+  .hero-subtitle { font-size: 1.5rem; }
+  .hero-title-break { display: none; }
+  .authors { font-size: 1.125rem; }
+  .affiliations, .author-notes { font-size: .875rem; }
+  .section-title { font-size: 2rem; }
+  .section-intro { font-size: 1.125rem; }
+  .overview, .pipeline, .figures-pair, .is-filterable .video-grid { width: 100%; }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 640px) {
-
-.container, .prose { width: min(100% - 30px, 1160px); }
-
-.topbar-inner { padding: 11px 0; align-items: flex-start; }
-
-.topbar nav { gap: 3px 12px; max-width: 78%; }
-
-.topbar nav a { font-size: 11px; }
-
-.hero-banner { min-height: 0; padding: 48px 0 74px; }
-.hero h1 { font-size: clamp(25px, 6vw, 29px); }
-.hero-title-break { display: none; }
-.authors { font-size: 15px; }
-.affiliations { font-size: 13px; }
-.hero-links { gap: 8px; }
-.hero-links a { min-width: 72px; padding-inline: 12px; }
-
-.section { padding: 48px 0 55px; }
-
-.section-intro { font-size: 14px; }
-
-.figure-panel { padding: 10px; }
-
-.gallery-header h3 { font-size: 20px; }
-
-.video-grid { grid-template-columns: 1fr; gap: 14px; }
-.mini-nav a { padding: 6px 11px; font-size: 13px; }
-
-.table-scroll { margin-inline: -15px; width: calc(100% + 30px); border-radius: 0; }
-
-table { font-size: 12px; }
-
+@media (max-width: 600px) {
+  .container { width: calc(100% - 32px); }
+  .mini-nav a { padding: .4rem 1rem; font-size: .875rem; }
+  .video-grid { grid-template-columns: 1fr; }
+  .table-scroll { margin-inline: -16px; width: calc(100% + 32px); border-radius: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -286,57 +199,46 @@ table { font-size: 12px; }
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="topbar">
-
-<div class="container topbar-inner">
-
-<a class="brand" href="#top" aria-label="ECHO, back to top">ECHO</a>
-
-<nav aria-label="Page navigation">
-
-<a href="#demos">Demos</a>
-
-<a href="#overview">Overview</a>
-
-<a href="#method">Method</a>
-
-<a href="#results">Results</a>
-
-</nav>
-
-</div>
-
-</div>
-
 <main id="main">
 
 <header class="hero" id="top">
 
 <div class="hero-banner">
 <video class="hero-backdrop" id="hero-backdrop" data-src="hero/echo-hero.mp4" poster="hero/echo-hero.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-<div class="container">
-<h1><span>ECHO:</span> In-Context Behavior Foundation Model<br class="hero-title-break"> for Humanoid Whole-Body Control</h1>
+<div class="hero-copy">
+<h1 class="hero-title">ECHO</h1>
+<p class="hero-subtitle">In-Context Behavior Foundation Model<br class="hero-title-break"> for Humanoid Whole-Body Control</p>
 
 <p class="authors"><span class="author">Xingyi Wang<sup>1,2*</sup></span> &nbsp;·&nbsp; <span class="author">Bin Li<sup>3*</sup></span> &nbsp;·&nbsp; <span class="author">Jiyuan Shi<sup>2</sup></span> &nbsp;·&nbsp; <span class="author">Chenyun Zhang<sup>2</sup></span> &nbsp;·&nbsp; <span class="author">Weiji Xie<sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author">Xiangyu Miao<sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author">Junsong Wu<sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author">Wei Song<sup>1</sup></span> &nbsp;·&nbsp; <span class="author">Shiqiang Zhu<sup>1†</sup></span> &nbsp;·&nbsp; <span class="author">Chenjia Bai<sup>2†</sup></span></p><p class="affiliations"><sup>1</sup> Zhejiang University<br><sup>2</sup> Institute of Artificial Intelligence (TeleAI), China Telecom<br><sup>3</sup> ShanghaiTech University<br><sup>4</sup> Shanghai Jiao Tong University</p><p class="author-notes">* Equal contribution (co-first authors). † Corresponding authors.</p>
-
-<div class="hero-links">
-<a class="hero-primary" href="#demos">Watch demos</a>
-
-<a href="https://github.com/mwondering/echo-bfm">GitHub</a>
-
-
 </div>
-</div>
-<button class="hero-motion" id="hero-motion" type="button" aria-controls="hero-backdrop" hidden>Play background</button>
 </div>
 
 </header>
 
-<section class="section section-tint" id="demos" aria-labelledby="demos-heading">
+<nav class="project-links" aria-label="Page navigation">
+<a href="#overview">Overview</a>
+<a href="#demos">Demonstrations</a>
+<a href="#method">Method</a>
+<a href="#results">Results</a>
+<a href="https://github.com/mwondering/echo-bfm">GitHub</a>
+
+</nav>
+
+<section class="section" id="overview" aria-labelledby="overview-heading">
+<div class="container">
+<h2 class="section-title" id="overview-heading">ECHO Overview</h2>
+<p class="section-intro">ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller. Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</p>
+<figure class="overview">
+<video src="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/media/ECHO_Overview_Web_720p.mp4" poster="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="none" aria-label="ECHO Overview explanatory video"></video>
+</figure>
+</div>
+</section>
+
+<section class="section" id="demos" aria-labelledby="demos-heading">
 
 <div class="container">
 
-<h2 class="section-title" id="demos-heading">Demonstration Gallery</h2>
+<h2 class="section-title" id="demos-heading">Demonstrations by Category</h2>
 
 <nav class="mini-nav" aria-label="Demo categories">
 
@@ -357,18 +259,6 @@ table { font-size: 12px; }
 
 </section>
 
-<section class="section" id="overview" aria-labelledby="overview-heading">
-<div class="container overview-layout">
-<div>
-<h2 class="section-title" id="overview-heading">ECHO Overview</h2>
-<p class="overview-copy">ECHO pairs a broadly trained whole-body behavior prior with a context-conditioned residual controller. Recent proprioceptive and action history informs adaptation to changing physical dynamics, without test-time parameter updates.</p>
-</div>
-<figure class="overview">
-<video src="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/media/ECHO_Overview_Web_720p.mp4" poster="https://raw.githubusercontent.com/echo-bfm/echoweb/1b374387a5055b991cac0451d10cd95fe35c0f8d/posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="none" aria-label="ECHO Overview explanatory video"></video>
-</figure>
-</div>
-</section>
-
 <section class="section" id="method" aria-labelledby="method-heading">
 
 <div class="container">
@@ -387,7 +277,7 @@ table { font-size: 12px; }
 
 <article class="method-step">
 
-<small>01 · MIAS</small>
+<small>MIAS</small>
 
 <h3>Build the behavior prior</h3>
 
@@ -396,7 +286,7 @@ table { font-size: 12px; }
 </article>
 <article class="method-step">
 
-<small>02 · CONTEXT LEARNING</small>
+<small>CONTEXT LEARNING</small>
 
 <h3>Represent physical context</h3>
 
@@ -406,7 +296,7 @@ table { font-size: 12px; }
 
 <article class="method-step">
 
-<small>03 · RESIDUAL ADAPTATION</small>
+<small>RESIDUAL ADAPTATION</small>
 
 <h3>Correct the prior's action</h3>
 
@@ -419,7 +309,7 @@ table { font-size: 12px; }
 
 </section>
 
-<section class="section section-tint" id="results" aria-labelledby="results-heading">
+<section class="section" id="results" aria-labelledby="results-heading">
 
 <div class="container">
 
@@ -521,6 +411,37 @@ const gallery = document.getElementById('demos');
 const categoryLinks = [...gallery.querySelectorAll('.mini-nav a')];
 const categories = categoryLinks.map(link => ({ link, panel: document.getElementById(link.hash.slice(1)) }));
 
+function setupClipList(panel) {
+  const grid = panel.querySelector('.video-grid');
+  const cards = [...grid.querySelectorAll('.video-card')];
+  const clipList = document.createElement('div');
+  clipList.className = 'clip-list';
+  clipList.setAttribute('role', 'group');
+  clipList.setAttribute('aria-label', 'Clips');
+
+  const clips = cards.map(card => {
+    const video = card.querySelector('video');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = card.querySelector('figcaption').textContent.trim();
+    clipList.append(button);
+    return { card, video, button };
+  });
+
+  function showClip(activeClip) {
+    clips.forEach(clip => {
+      const active = clip === activeClip;
+      if (!active && !clip.video.paused) clip.video.pause();
+      clip.card.hidden = !active;
+      clip.button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  clips.forEach(clip => clip.button.addEventListener('click', () => showClip(clip)));
+  grid.append(clipList);
+  showClip(clips[0]);
+}
+
 function showCategory(activeCategory) {
   categories.forEach(category => {
     const active = category === activeCategory;
@@ -541,6 +462,7 @@ function categoryFromHash() {
 }
 
 categories.forEach(category => {
+  setupClipList(category.panel);
   category.link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -556,29 +478,19 @@ showCategory(categoryFromHash() ?? categories[0]);
 gallery.classList.add('is-filterable');
 
 const backdrop = document.getElementById('hero-backdrop');
-const motionButton = document.getElementById('hero-motion');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function playBackdrop() {
+function updateBackdrop() {
+  if (reduceMotion.matches) {
+    backdrop.pause();
+    return;
+  }
   if (!backdrop.hasAttribute('src')) backdrop.src = backdrop.dataset.src;
   backdrop.play().catch(() => {});
 }
 
-function updateMotionButton() {
-  motionButton.textContent = backdrop.paused ? 'Play background' : 'Pause background';
-}
-
-backdrop.addEventListener('play', updateMotionButton);
-backdrop.addEventListener('pause', updateMotionButton);
-motionButton.addEventListener('click', () => {
-  if (backdrop.paused) playBackdrop();
-  else backdrop.pause();
-});
-reduceMotion.addEventListener('change', event => {
-  if (event.matches) backdrop.pause();
-});
-motionButton.hidden = false;
-if (!reduceMotion.matches) playBackdrop();
+reduceMotion.addEventListener('change', updateBackdrop);
+updateBackdrop();
 
 </script>
 
