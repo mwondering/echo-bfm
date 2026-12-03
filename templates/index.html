@@ -77,23 +77,59 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .topbar nav a { color: #4e535b; font-size: 13px; font-weight: 700; text-decoration: none; }
 
 .topbar nav a:hover { color: var(--red); }
-.hero { padding: 62px 0 74px; text-align: center; }
+.hero { padding-bottom: 74px; text-align: center; }
 
-.hero h1 { max-width: 1050px; margin: 0 auto; color: #171a1e; font-size: clamp(30px, 4vw, 49px); font-weight: 750; line-height: 1.22; letter-spacing: -.033em; }
+.hero-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(485px, 49vw, 660px);
+  padding: 68px 0 82px;
+  overflow: hidden;
+  background: #181a1e;
+  color: #fff;
+}
 
-.hero h1 span { color: var(--red); }
+.hero-backdrop, .hero-banner::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-backdrop { z-index: -2; object-fit: cover; pointer-events: none; }
+.hero-banner::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(15, 17, 22, .41), rgba(15, 17, 22, .71) 45%, rgba(15, 17, 22, .62));
+}
+
+.hero h1 { max-width: 1000px; margin: 0 auto; font-size: clamp(28px, 3.6vw, 50px); font-weight: 750; line-height: 1.16; letter-spacing: -.033em; }
+.hero h1 span { display: block; margin-bottom: .12em; color: #ffd1cc; font-size: 1.75em; line-height: 1; }
 
 .authors { margin: 22px auto 0; max-width: 900px; font-size: 18px; }
-.authors a { text-decoration: none; }
+.authors a { color: inherit; text-underline-offset: .18em; }
 .author { display: inline-block; }
-.affiliations { margin: 10px auto 0; color: var(--muted); font-size: 14px; }
-.author-notes { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.affiliations { margin: 10px auto 0; color: #f1eef0; font-size: 14px; }
+.author-notes { margin: 8px 0 0; color: #f1eef0; font-size: 13px; }
 .site-footer { padding: 30px 0; border-top: 1px solid var(--rule); text-align: center; color: var(--muted); font-size: 13px; }
 
 .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
-.hero-links a { display: inline-flex; min-width: 94px; justify-content: center; padding: 7px 17px; border-radius: 22px; background: #303238; color: white; font-size: 13px; font-weight: 700; text-decoration: none; }
+.hero-links a { display: inline-flex; min-width: 94px; justify-content: center; padding: 7px 17px; border: 1px solid #ffffff60; border-radius: 22px; background: #1713198c; color: white; font-size: 13px; font-weight: 700; text-decoration: none; }
 
 .hero-links a:hover { background: var(--red); }
+
+.hero-motion {
+  position: absolute;
+  right: clamp(15px, 3vw, 40px);
+  bottom: 18px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid #ffffff72;
+  border-radius: 18px;
+  background: #171319d9;
+  color: #fff;
+  font: 600 12px/1.3 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.hero-motion:hover { background: #302831; }
+.hero-banner a:focus-visible, .hero-motion:focus-visible { outline-color: #fff; }
 
 .overview { max-width: 1010px; margin: 40px auto 0; }
 
@@ -207,9 +243,15 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .topbar nav a { font-size: 11px; }
 
-.hero { padding: 47px 0 55px; }
+.hero { padding-bottom: 55px; }
 
-.hero h1 { font-size: 29px; }
+.hero-banner { min-height: 0; padding: 48px 0 74px; }
+.hero h1 { font-size: clamp(25px, 6vw, 29px); }
+.hero-title-break { display: none; }
+.authors { font-size: 15px; }
+.affiliations { font-size: 13px; }
+.hero-links { gap: 8px; }
+.hero-links a { min-width: 72px; padding-inline: 12px; }
 
 .overview { margin-top: 30px; }
 .hero-summary { font-size: 15px; }
@@ -273,8 +315,10 @@ table { font-size: 12px; }
 
 <header class="hero" id="top">
 
+<div class="hero-banner">
+<video class="hero-backdrop" id="hero-backdrop" data-src="hero/echo-hero.mp4" poster="hero/echo-hero.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
 <div class="container">
-<h1><span>ECHO:</span> In-Context Behavior Foundation Model<br>for Humanoid Whole-Body Control</h1>
+<h1><span>ECHO:</span> In-Context Behavior Foundation Model<br class="hero-title-break"> for Humanoid Whole-Body Control</h1>
 
 {{AUTHORS}}
 
@@ -289,7 +333,11 @@ table { font-size: 12px; }
 <a href="#demos">Videos</a>
 
 </div>
+</div>
+<button class="hero-motion" id="hero-motion" type="button" aria-controls="hero-backdrop" hidden>Play background</button>
+</div>
 
+<div class="container">
 <figure class="overview" id="overview">
 
 <h2 class="overview-heading">ECHO Overview</h2>
@@ -467,11 +515,12 @@ table { font-size: 12px; }
 
 <script>
 
-document.querySelectorAll('video').forEach(video => {
+const controlledVideos = document.querySelectorAll('video[controls]');
+controlledVideos.forEach(video => {
 
 video.addEventListener('play', () => {
 
-document.querySelectorAll('video').forEach(other => {
+controlledVideos.forEach(other => {
 
 if (other !== video && !other.paused) other.pause();
 
@@ -480,6 +529,31 @@ if (other !== video && !other.paused) other.pause();
 });
 
 });
+
+const backdrop = document.getElementById('hero-backdrop');
+const motionButton = document.getElementById('hero-motion');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function playBackdrop() {
+  if (!backdrop.hasAttribute('src')) backdrop.src = backdrop.dataset.src;
+  backdrop.play().catch(() => {});
+}
+
+function updateMotionButton() {
+  motionButton.textContent = backdrop.paused ? 'Play background' : 'Pause background';
+}
+
+backdrop.addEventListener('play', updateMotionButton);
+backdrop.addEventListener('pause', updateMotionButton);
+motionButton.addEventListener('click', () => {
+  if (backdrop.paused) playBackdrop();
+  else backdrop.pause();
+});
+reduceMotion.addEventListener('change', event => {
+  if (event.matches) backdrop.pause();
+});
+motionButton.hidden = false;
+if (!reduceMotion.matches) playBackdrop();
 
 </script>
 
