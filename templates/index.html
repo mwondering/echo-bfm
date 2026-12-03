@@ -95,7 +95,7 @@ button { font-family: inherit; }
 .section-title + .section-intro { margin-top: -12px; }
 
 .overview { margin: 0; }
-.overview figcaption { margin-top: 12px; max-width: 80ch; color: #505b68; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+.overview figcaption { margin-top: 12px; color: #505b68; text-align: center; font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
 .figures-pair, .is-filterable .video-grid { width: min(100%, 860px); margin: 0 auto; }
 .overview video, .video-card video {
   display: block;
@@ -114,15 +114,6 @@ button { font-family: inherit; }
 .method-content { max-width: 860px; margin-inline: auto; }
 .pipeline { overflow: hidden; border: 1px solid #e0e5ec; border-radius: 12px; background: #fff; }
 .pipeline img { width: calc(100% - 28px); margin: 14px auto; }
-.pipeline figcaption {
-  margin: 0;
-  padding: 11px 15px;
-  border-top: 1px solid #e0e5ec;
-  background: #f7f9fb;
-  color: #505b68;
-  font-size: .9375rem;
-  line-height: 1.45;
-}
 
 .method-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; }
 .method-step {
@@ -139,8 +130,8 @@ button { font-family: inherit; }
 .method-step p { margin: 0; color: #414c57; font-size: 1rem; line-height: 1.45; }
 
 .results-table { overflow: hidden; border: 1px solid #dce3e9; border-radius: 12px; }
-.results-table h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; padding: 14px 16px; color: var(--heading); font-size: 1.25rem; line-height: 1.25; }
-.table-number { color: #4b6882; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+#results .section-intro { max-width: none; font-size: 1.0625rem; }
+.results-table h3 { margin: 0; padding: 14px 16px; color: var(--heading); text-align: center; font-size: 1.25rem; line-height: 1.25; }
 .finding { margin: 14px 0 0; color: #414c57; line-height: 1.45; }
 
 .table-scroll { width: 100%; overflow-x: auto; border-top: 1px solid #dce3e9; }
@@ -288,13 +279,12 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="container">
 <h2 class="section-title" id="method-heading">Method Pipeline</h2>
 
-<p class="section-intro">A broad motion-tracking prior supplies the skill; interaction context adjusts how that skill is executed.</p>
+<p class="section-intro">Context refines the motion-tracking prior’s actions.</p>
 
 <div class="method-content">
 <figure class="figure-panel pipeline">
 
 <img src="figures/figure-2-method.png" alt="Figure 2 method pipeline: MIAS behavior-prior pretraining, context representation learning, and residual adaptation." width="1656" height="749">
-<figcaption><strong>Figure 2 · Method overview.</strong> The diagram is cropped from the manuscript. Snowflakes mark frozen modules during the relevant stage; flames mark trainable modules.</figcaption>
 
 </figure>
 
@@ -340,12 +330,12 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="container">
 
 <h2 class="section-title" id="results-heading">Experimental Results</h2>
-<p class="section-intro">MIAS improves the pretrained policy on both everyday and high-dynamic motions; CRA further improves tracking precision under nominal dynamics.</p>
+<p class="section-intro">MIAS improves tracking on both motion sets. CRA further reduces error under nominal dynamics.</p>
 
 <div class="result-block" id="tracking">
 
 <div class="results-table">
-<h3 id="tracking-title"><span class="table-number">Table 2</span> Motion Tracking Fidelity</h3>
+<h3 id="tracking-title">Motion Tracking Fidelity</h3>
 <div class="table-scroll" role="region" aria-labelledby="tracking-title" tabindex="0">
 
 <table aria-labelledby="tracking-title" aria-describedby="tracking-note">
