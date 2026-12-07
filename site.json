@@ -1,15 +1,15 @@
 {
   "authors": [
-    {"name": "Xingyi Wang", "affiliations": [1, 2], "marker": "*"},
-    {"name": "Bin Li", "affiliations": [3], "marker": "*"},
-    {"name": "Jiyuan Shi", "affiliations": [2]},
-    {"name": "Chenyun Zhang", "affiliations": [2]},
-    {"name": "Weiji Xie", "affiliations": [2, 4]},
-    {"name": "Xiangyu Miao", "affiliations": [2, 4]},
-    {"name": "Junsong Wu", "affiliations": [2, 4]},
-    {"name": "Wei Song", "affiliations": [1]},
-    {"name": "Shiqiang Zhu", "affiliations": [1], "marker": "†"},
-    {"name": "Chenjia Bai", "affiliations": [2], "marker": "†"}
+    {"name": "Xingyi Wang", "url": "https://mwondering.github.io/mwondering-homepage/", "affiliations": [1, 2], "marker": "*"},
+    {"name": "Bin Li", "url": "https://scholar.google.com/citations?user=KE41lr8AAAAJ", "affiliations": [3], "marker": "*"},
+    {"name": "Jiyuan Shi", "url": "https://scholar.google.com/citations?user=aVte5j4AAAAJ", "affiliations": [2]},
+    {"name": "Chenyun Zhang", "url": "https://scholar.google.com/citations?user=RKPDGQUAAAAJ", "affiliations": [2]},
+    {"name": "Weiji Xie", "url": "https://shi-soul.github.io/", "affiliations": [2, 4]},
+    {"name": "Xiangyu Miao", "url": "https://scholar.google.com/citations?user=wMMZpqYAAAAJ", "affiliations": [2, 4]},
+    {"name": "Junsong Wu", "url": "https://jason-wjs.github.io/", "affiliations": [2, 4]},
+    {"name": "Wei Song", "url": "https://rob.zju.edu.cn/2020/0715/c61568a2395012/page.htm", "affiliations": [1]},
+    {"name": "Shiqiang Zhu", "url": "https://person.zju.edu.cn/0095025/0.html", "affiliations": [1], "marker": "†"},
+    {"name": "Chenjia Bai", "url": "https://baichenjia.cn/", "affiliations": [2], "marker": "†"}
   ],
   "affiliations": [
     "Zhejiang University",
