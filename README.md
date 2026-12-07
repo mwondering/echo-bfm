@@ -9,7 +9,7 @@ overview video, and 19 demonstration videos.
 - The local draft is `index.html`; its media URLs reference the original repository.
 - The ten authors and four affiliations are configured in the supplied order.
   `*` marks co-first authors; `†` marks corresponding authors. Each name links to a personal or faculty homepage or Google Scholar profile.
-- The title mosaic plays independent, muted 320 × 180 clips. Portrait layout shares each cell between two clips, switching when playback ends. Reduced-motion mode shows stills.
+- The title uses the original 5 × 4 landscape and 2 × 5 portrait video mosaics. Reduced-motion mode shows their still posters.
 - The GitHub Pages workflow builds and publishes the named website from `main`.
 - HTML structure, section links, gallery counts, author metadata, and desktop
   author rendering have been checked. All 43 media paths were verified against
