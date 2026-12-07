@@ -79,6 +79,15 @@ button { font-family: inherit; }
 .affiliations { margin: .2rem 0 0; font-size: 1rem; line-height: 1.3; }
 .author-notes { margin: .5rem 0 0; font-size: 1rem; }
 
+.affiliation-logos { display: none; }
+@media (min-width: 769px) {
+  .affiliation-logos {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(20px, 3vw, 48px); padding: 20px 24px 8px;
+  }
+  .affiliation-logos img { display: block; width: auto; height: 50px; max-width: 18vw; object-fit: contain; }
+}
+
 .hero-banner :focus-visible { outline-color: #fff; }
 
 .overview-content { max-width: 860px; }
@@ -281,10 +290,17 @@ tbody tr:last-child td { border-bottom: 0; }
 <h1 class="hero-title">ECHO</h1>
 <p class="hero-subtitle">In-Context Behavior Foundation Model<br class="hero-title-break"> for Humanoid Whole-Body Control</p>
 
-<p class="authors"><span class="author"><a href="https://mwondering.github.io/mwondering-homepage/">Xingyi Wang</a><sup>1,2*</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=KE41lr8AAAAJ">Bin Li</a><sup>3*</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=aVte5j4AAAAJ">Jiyuan Shi</a><sup>2</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=RKPDGQUAAAAJ">Chenyun Zhang</a><sup>2</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://shi-soul.github.io/">Weiji Xie</a><sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=wMMZpqYAAAAJ">Xiangyu Miao</a><sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://jason-wjs.github.io/">Junsong Wu</a><sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://rob.zju.edu.cn/2020/0715/c61568a2395012/page.htm">Wei Song</a><sup>1</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://person.zju.edu.cn/0095025/0.html">Shiqiang Zhu</a><sup>1†</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://baichenjia.cn/">Chenjia Bai</a><sup>2†</sup></span></p><p class="affiliations"><sup>1</sup> Zhejiang University<br><sup>2</sup> Institute of Artificial Intelligence (TeleAI), China Telecom<br><sup>3</sup> ShanghaiTech University<br><sup>4</sup> Shanghai Jiao Tong University</p><p class="author-notes">* Equal contribution (co-first authors). † Corresponding authors.</p>
+<p class="authors"><span class="author"><a href="https://mwondering.github.io/mwondering-homepage/">Xingyi Wang</a><sup>1,2*</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=KE41lr8AAAAJ">Bin Li</a><sup>3*</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=aVte5j4AAAAJ">Jiyuan Shi</a><sup>2</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=RKPDGQUAAAAJ">Chenyun Zhang</a><sup>2</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://shi-soul.github.io/">Weiji Xie</a><sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://scholar.google.com/citations?user=wMMZpqYAAAAJ">Xiangyu Miao</a><sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://jason-wjs.github.io/">Junsong Wu</a><sup>2,4</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://rob.zju.edu.cn/2020/0715/c61568a2395012/page.htm">Wei Song</a><sup>1</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://person.zju.edu.cn/0095025/0.html">Shiqiang Zhu</a><sup>1†</sup></span> &nbsp;·&nbsp; <span class="author"><a href="https://baichenjia.cn/">Chenjia Bai</a><sup>2,5†</sup></span></p><p class="affiliations"><sup>1</sup> Zhejiang University<br><sup>2</sup> Institute of Artificial Intelligence (TeleAI), China Telecom<br><sup>3</sup> ShanghaiTech University<br><sup>4</sup> Shanghai Jiao Tong University<br><sup>5</sup> Gamma Robotics</p><p class="author-notes">* Equal contribution (co-first authors). † Corresponding authors.</p>
 </div>
 </div>
 
+<div class="affiliation-logos" role="group" aria-label="Author affiliations">
+  <img src="hero/affiliations/zju.png" alt="Zhejiang University">
+  <img src="hero/affiliations/teleai.png" alt="China Telecom Institute of Artificial Intelligence (TeleAI)">
+  <img src="hero/affiliations/shanghaitech.svg" alt="ShanghaiTech University">
+  <img src="hero/affiliations/sjtu.png" alt="Shanghai Jiao Tong University">
+  <img src="hero/affiliations/gamma.png" alt="Gamma Robotics">
+</div>
 </header>
 
 <section class="section" id="overview" aria-labelledby="overview-heading">
@@ -515,6 +531,13 @@ tbody tr:last-child td { border-bottom: 0; }
 <header class="demo-viewer-header">
 <h3 id="demo-viewer-heading" tabindex="-1">Interactive Demo</h3>
 <button class="demo-action" type="button" id="demo-close">Close demo</button>
+<div class="affiliation-logos" role="group" aria-label="Author affiliations">
+  <img src="hero/affiliations/zju.png" alt="Zhejiang University">
+  <img src="hero/affiliations/teleai.png" alt="China Telecom Institute of Artificial Intelligence (TeleAI)">
+  <img src="hero/affiliations/shanghaitech.svg" alt="ShanghaiTech University">
+  <img src="hero/affiliations/sjtu.png" alt="Shanghai Jiao Tong University">
+  <img src="hero/affiliations/gamma.png" alt="Gamma Robotics">
+</div>
 </header>
 <div class="demo-frame"></div>
 </section>

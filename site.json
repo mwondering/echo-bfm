@@ -9,13 +9,14 @@
     {"name": "Junsong Wu", "url": "https://jason-wjs.github.io/", "affiliations": [2, 4]},
     {"name": "Wei Song", "url": "https://rob.zju.edu.cn/2020/0715/c61568a2395012/page.htm", "affiliations": [1]},
     {"name": "Shiqiang Zhu", "url": "https://person.zju.edu.cn/0095025/0.html", "affiliations": [1], "marker": "†"},
-    {"name": "Chenjia Bai", "url": "https://baichenjia.cn/", "affiliations": [2], "marker": "†"}
+    {"name": "Chenjia Bai", "url": "https://baichenjia.cn/", "affiliations": [2, 5], "marker": "†"}
   ],
   "affiliations": [
     "Zhejiang University",
     "Institute of Artificial Intelligence (TeleAI), China Telecom",
     "ShanghaiTech University",
-    "Shanghai Jiao Tong University"
+    "Shanghai Jiao Tong University",
+    "Gamma Robotics"
   ],
   "author_notes": "* Equal contribution (co-first authors). † Corresponding authors.",
   "paper_url": "https://arxiv.org/abs/2611.25778"
