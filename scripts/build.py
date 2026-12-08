@@ -81,6 +81,8 @@ def build(release=False):
     page = (ROOT / 'templates/index.html').read_text()
     page = page.replace('{{AUTHORS}}', author_markup(config))
     page = page.replace('{{ROBOTS}}', 'index, follow' if release else 'noindex, nofollow')
+    arxiv = config.get('arxiv_url')
+    page = page.replace('{{ARXIV}}', f'<a href="{safe_url(arxiv)}">arXiv</a>' if arxiv else '')
     paper = config.get('paper_url')
     page = page.replace('{{PAPER}}', f'<a href="{safe_url(paper)}">Paper</a>' if paper else '')
     if re.search(r'\{\{[A-Z_]+\}\}', page):

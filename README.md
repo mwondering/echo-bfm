@@ -21,7 +21,7 @@ Edit `site.json`. The `authors` array defines display order. Each author support
 `name`, optional `url`, `affiliations` (one-based numbers), and optional `marker`
 (for example `*`). The `affiliations` array contains the corresponding institution
 names. `author_notes` can explain equal contribution or correspondence.
-`paper_url` is optional and should point to the confirmed public paper.
+Set `arxiv_url` to the abstract page and `paper_url` to the paper PDF. Both links are optional.
 
 The preview omits an empty author block. Release builds require a nonempty author
 list so the requested named page is not accidentally published without attribution.
