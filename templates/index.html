@@ -50,7 +50,7 @@ button { font-family: inherit; }
   isolation: isolate;
   display: grid;
   place-items: center;
-  aspect-ratio: 20 / 9;
+  min-height: 45vw;
   padding: 24px 0 42px;
   overflow: hidden;
   background: #222;
@@ -62,7 +62,7 @@ button { font-family: inherit; }
 .hero-backdrop { z-index: -2; display: block; object-fit: contain; pointer-events: none; }
 .hero-backdrop-mobile { display: none; }
 @media (orientation: portrait) {
-  .hero-banner { aspect-ratio: 32 / 45; }
+  .hero-banner { min-height: 140.625vw; }
   .hero-backdrop-wide { display: none; }
   .hero-backdrop-mobile { display: block; }
 }
@@ -91,26 +91,66 @@ button { font-family: inherit; }
 .hero-banner :focus-visible { outline-color: #fff; }
 
 .overview-content { max-width: 860px; }
-.project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 24px; margin-bottom: clamp(24px, 4vw, 36px); }
-.project-links a, .project-links button {
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font: 500 1rem/1.2 system-ui, sans-serif;
+  text-shadow: none;
+}
+.project-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 108px;
+  gap: 7px;
   min-height: 44px;
-  padding: 8px 22px;
-  border: 1px solid transparent;
+  padding: 0 14px;
   border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
+  color: white;
+  background: #303030;
   text-decoration: none;
 }
-.project-links a:hover { filter: brightness(.92); }
-.project-links button:disabled { opacity: 1; }
+.project-links a::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: var(--resource-icon) center / contain no-repeat;
+}
+.project-links a:hover { background: #171717; }
+.resource-arxiv { --resource-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z'/%3E%3C/svg%3E"); }
+.resource-paper { --resource-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.5h8l4.5 4.7v14.3H6zM14 2.5v5h4.5M9 12h6.5M9 15.5h5'/%3E%3C/g%3E%3C/svg%3E"); }
+.resource-code { --resource-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E"); }
+
+@media (min-width: 769px) {
+  .hero-banner { padding-top: 76px; }
+  .project-links {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 12px clamp(20px, 4vw, 64px) 20px;
+    background: linear-gradient(to bottom, #0009, transparent);
+  }
+  .project-links a {
+    background: transparent;
+    border-radius: 6px;
+    text-shadow: 0 1px 3px #000;
+  }
+  .project-links a:hover { background: #0008; }
+  .project-links .resource-code { color: #222; background: #fff; text-shadow: none; }
+  .project-links .resource-code:hover { background: #eee; }
+}
+@media (max-width: 768px) {
+  .project-links { margin-top: 16px; }
+  .project-links a { padding-inline: 10px; }
+}
 
 .section { padding: clamp(28px, 3.5vw, 44px) 0; }
-#overview { padding-top: 0; }
+#overview { padding-top: clamp(24px, 4vw, 36px); }
 .section-title {
   margin: 0 0 24px;
   color: var(--heading);
@@ -193,7 +233,7 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 .mini-nav a { padding: .55rem 1.4rem; font-size: 1rem; font-weight: 500; text-decoration: none; }
 .mini-nav a:hover, .clip-list button:hover { border-color: var(--selection); color: #1474b2; }
-.project-links a, .project-links button, .mini-nav a[aria-current="true"] {
+.mini-nav a[aria-current="true"] {
   border-color: var(--selection);
   background: var(--selection);
   color: #fff;
@@ -291,6 +331,11 @@ tbody tr:last-child td { border-bottom: 0; }
 <p class="hero-subtitle">In-Context Behavior Foundation Model<br class="hero-title-break"> for Humanoid Whole-Body Control</p>
 
 {{AUTHORS}}
+<nav class="project-links" aria-label="Project resources">
+{{ARXIV}}
+{{PAPER}}
+<a class="resource-code" href="https://github.com/Gamma-Robot/ECHO">Code</a>
+</nav>
 </div>
 </div>
 
@@ -305,11 +350,6 @@ tbody tr:last-child td { border-bottom: 0; }
 
 <section class="section" id="overview" aria-labelledby="overview-heading">
 <div class="container overview-content">
-<nav class="project-links" aria-label="Project resources">
-{{ARXIV}}
-{{PAPER}}
-<a href="https://github.com/Gamma-Robot/ECHO">Code</a>
-</nav>
 <h2 class="section-title" id="overview-heading">ECHO Overview</h2>
 <figure class="overview">
 <video src="media/ECHO_Overview_Web_720p.mp4" poster="posters/ECHO_Demo_v15_1080p.jpg" controls playsinline preload="none" aria-label="ECHO Overview explanatory video"></video>
